@@ -53,7 +53,7 @@ export const VALUE_PROPOSITIONS = [
     role: "Buyers",
     title: "Find products at lower prices nearby",
     detail:
-      "Pick up nearly-new items minutes away at transparent local prices—and inspect quality before paying.",
+      "Pick up nearly new items minutes away at transparent local prices, and inspect quality before paying.",
   },
   {
     role: "Both",
@@ -218,7 +218,7 @@ export const SMART_MATCH_BUYERS = [
     maxBudget: 3600,
     minCondition: "Like New" as ConditionGrade,
     score: 0,
-    note: "Size mismatch: needs UK 7 — filtered out before ranking",
+    note: "Size mismatch: needs UK 7 (filtered out before ranking)",
     coords: { x: 25, y: 34 },
   },
 ] as const;
@@ -233,7 +233,7 @@ export const CATEGORIES = [
   {
     id: "footwear",
     name: "Footwear",
-    examples: "Wrong-size sneakers, running shoes, formal pairs",
+    examples: "Wrong size sneakers, running shoes, formal pairs",
     iconName: "footprints" as const,
   },
   {
@@ -287,11 +287,11 @@ export const CONDITION_GRADES: {
 
 export const HOW_IT_WORKS = {
   sell: [
-    { step: "Verify with mobile OTP", detail: "One-minute phone verification keeps every account accountable." },
-    { step: "Snap clear photos", detail: "Natural-light shots of the real item and any tags or box." },
+    { step: "Verify with mobile OTP", detail: "Quick phone verification keeps every account accountable." },
+    { step: "Snap clear photos", detail: "Natural light shots of the real item and any tags or box." },
     { step: "Pick category, brand, size & condition", detail: "Structured fields power exact Smart Match results." },
     { step: "Set your price", detail: "Keep the full local handover value with zero pilot fees." },
-    { step: "Set approximate pickup area", detail: "Only your 500 m zone is shown—never your flat or street." },
+    { step: "Set approximate pickup area", detail: "Only your 500 m zone is shown, never your flat or street." },
     { step: "Publish to nearby neighbours", detail: "Your listing surfaces instantly to buyers within 5 km." },
     { step: "Receive offers & Need It matches", detail: "Get notified when an exact buyer is already looking nearby." },
     { step: "Confirm pickup spot & time", detail: "Choose a busy public café, park gate, or metro station." },
@@ -303,15 +303,15 @@ export const HOW_IT_WORKS = {
     { step: "View item & seller profile", detail: "Inspect declared condition grade, seller rating, and handover count." },
     { step: "Chat or send an offer", detail: "Message directly or post a Need It request if nothing matches yet." },
     { step: "Reserve with a time lock", detail: "Place a temporary hold so the item cannot be sold to someone else mid-trip." },
-    { step: "Meet at a public spot & inspect", detail: "Check fit, condition, and serials face-to-face before paying." },
+    { step: "Meet at a public spot & inspect", detail: "Check fit, condition, and serials face to face before paying." },
     { step: "Complete handover", detail: "Pay directly via UPI or cash and confirm receipt in the app." },
-    { step: "Rate your neighbour", detail: "Two-way ratings build trusted neighbourhood reputation over time." },
+    { step: "Rate your neighbour", detail: "Mutual ratings build trusted neighbourhood reputation over time." },
   ],
 } as const;
 
 export const TRUST_SAFEGUARDS = [
   {
-    title: "Mobile OTP-verified accounts",
+    title: "Mobile OTP verified accounts",
     detail: "Every buyer and seller verifies an Indian mobile number before posting or messaging.",
   },
   {
@@ -320,11 +320,11 @@ export const TRUST_SAFEGUARDS = [
   },
   {
     title: "Safe public meeting points",
-    detail: "Built-in suggestions for well-lit metro gates, neighbourhood cafés, and apartment visitor lobbies.",
+    detail: "Built in suggestions for well lit metro gates, neighbourhood cafés, and apartment visitor lobbies.",
   },
   {
-    title: "No double-selling",
-    detail: "Time-limited reservations lock an item to one buyer while they are on their way to inspect it.",
+    title: "No double selling",
+    detail: "Time limited reservations lock an item to one buyer while they are on their way to inspect it.",
   },
   {
     title: "Mandatory condition declarations",
@@ -332,7 +332,7 @@ export const TRUST_SAFEGUARDS = [
   },
   {
     title: "Ratings, reviews, report & block",
-    detail: "Completed handovers unlock mutual reviews, with one-tap blocking and moderation review.",
+    detail: "Completed handovers unlock mutual reviews, with quick blocking and moderation review.",
   },
   {
     title: "Direct payment at launch",
@@ -372,22 +372,14 @@ export const COMPARISON_ROWS = [
   },
   {
     feature: "Pickup coordination",
-    classifieds: "Informal chat back-and-forth with no-shows",
-    nearo: "Built-in workflow with public spot, time lock & reserve expiry",
+    classifieds: "Informal chat back and forth with no shows",
+    nearo: "Structured workflow with public spot, time lock & reserve expiry",
   },
   {
     feature: "Transaction tracking",
     classifieds: "Varies; zero handover accountability",
-    nearo: "Built-in inspection confirmation & mutual rating record",
+    nearo: "Inspection confirmation & mutual rating record",
   },
-] as const;
-
-export const PILOT_GOALS = [
-  { target: 300, label: "Registered users", note: "Bengaluru pilot waitlist & onboarded neighbours" },
-  { target: 100, label: "Active sellers", note: "Listing unwanted, nearly-new items nearby" },
-  { target: 300, label: "Genuine listings", note: "Condition-graded across all 8 categories" },
-  { target: 150, label: "Active buyers", note: "Browsing the 5 km feed & Need It board" },
-  { target: 100, label: "Completed local transactions", note: "Verified in-person neighbourhood handovers" },
 ] as const;
 
 export const ROADMAP_STAGES = [
@@ -396,14 +388,14 @@ export const ROADMAP_STAGES = [
     title: "Hyperlocal resale",
     status: "Pilot launch",
     description:
-      "Neighbourhood-by-neighbourhood launch in Bengaluru with 5 km discovery, structured Smart Match, Need It demand board, and safe public handovers.",
+      "Local 5 km discovery, structured Smart Match, Need It demand board, and safe public handovers.",
   },
   {
     stage: "Stage 2",
     title: "Intelligent recommerce",
     status: "Next",
     description:
-      "Camera-assisted product identification, automatic variant tagging, and local fair-price suggestions from recent neighbourhood handovers.",
+      "Camera assisted product identification, automatic variant tagging, and local fair price suggestions from recent neighbourhood handovers.",
   },
   {
     stage: "Stage 3",
@@ -434,17 +426,17 @@ export const FAQS = [
   {
     question: "Is it free to list and buy on Nearo?",
     answer:
-      "Yes. Listings are completely free at launch with zero platform commission during the Bengaluru 90-day pilot.",
+      "Yes. Listings are completely free at launch with zero platform commission during our early pilot.",
   },
   {
     question: "How do payments work?",
     answer:
-      "At launch, buyers inspect the item in person at the agreed public meeting point and pay the seller directly via UPI or cash. Platform-facilitated payments will arrive in a later phase.",
+      "At launch, buyers inspect the item in person at the agreed public meeting point and pay the seller directly via UPI or cash. Platform facilitated payments will arrive in a later phase.",
   },
   {
     question: "Is my home address shown to strangers?",
     answer:
-      "Never. Your listing displays only an approximate neighbourhood radius (such as 1.2 km away). You choose a safe public spot—like a metro entrance, café, or apartment visitor lobby—for the handover.",
+      "Never. Your listing displays only an approximate neighbourhood radius (such as 1.2 km away). You choose a safe public spot, such as a metro entrance, café, or apartment visitor lobby, for the handover.",
   },
   {
     question: "What can't I sell?",
@@ -454,6 +446,6 @@ export const FAQS = [
   {
     question: "Which city are you launching in?",
     answer:
-      "We are launching first in Bengaluru, rolling out neighbourhood by neighbourhood—starting with Indiranagar, Koramangala, and HSR Layout, alongside university campuses and apartment communities.",
+      "We are launching first in Bengaluru, starting with Indiranagar, Koramangala, and HSR Layout, alongside university campuses and apartment communities.",
   },
 ] as const;

@@ -26,6 +26,7 @@ import {
 import {
   getExperienceState,
   setActiveCategory,
+  setSmartMatchCategory,
   stepActiveCategory,
   subscribeExperience,
 } from "@/lib/categoryStore";
@@ -78,6 +79,9 @@ export function ExperienceStages() {
   const [activeIdx, setActiveIdx] = useState(
     getExperienceState().activeCategoryIndex
   );
+  const [smartMatchIdx, setSmartMatchIdx] = useState<1 | 2>(
+    getExperienceState().smartMatchIndex
+  );
   const [radiusKm, setRadiusKm] = useState(3.5);
   const [nearbyCategory, setNearbyCategory] = useState("All");
   const [strictUk8, setStrictUk8] = useState(true);
@@ -86,9 +90,10 @@ export function ExperienceStages() {
   const [reducedMotion, setReducedMotion] = useState(false);
 
   useEffect(() => {
-    const unsub = subscribeExperience((s) =>
-      setActiveIdx(s.activeCategoryIndex)
-    );
+    const unsub = subscribeExperience((s) => {
+      setActiveIdx(s.activeCategoryIndex);
+      setSmartMatchIdx(s.smartMatchIndex);
+    });
     try {
       const c = document.createElement("canvas");
       setHasWebGL(Boolean(c.getContext("webgl2") || c.getContext("webgl")));
@@ -123,6 +128,7 @@ export function ExperienceStages() {
   }, []);
 
   const activeCategory = CATEGORY_COLOURWAYS[activeIdx];
+  const smartMatchCategory = CATEGORY_COLOURWAYS[smartMatchIdx];
   const selectedGrade = CONDITION_GRADES[selectedGradeIdx] ?? CONDITION_GRADES[1];
   const filteredListings = SAMPLE_LISTINGS.filter(
     (l) =>
@@ -185,7 +191,7 @@ export function ExperienceStages() {
                     aria-hidden="true"
                   />
                   <span>
-                    {BRAND.city} hyperlocal pilot · Find It Within 5 KM
+                    Hyperlocal marketplace · Find It Within 5 KM
                   </span>
                 </div>
 
@@ -203,8 +209,8 @@ export function ExperienceStages() {
                   className="text-[14px] sm:text-[16px] leading-[1.55] max-w-xl"
                   style={{ color: "var(--text-secondary)" }}
                 >
-                  Buy, sell, and exchange unwanted, nearly-new products with
-                  neighbours within 5 km—structured condition grades, exact
+                  Buy, sell, and exchange unwanted, nearly new products with
+                  neighbours within 5 km, with structured condition grades, exact
                   variant matching, and safe public handovers.
                 </p>
 
@@ -359,7 +365,7 @@ export function ExperienceStages() {
                   style={{ color: "var(--text-secondary)" }}
                 >
                   Online orders often miss the mark on fit or feel. Return
-                  pickups and refund loops take days—so unworn items stay
+                  pickups and refund loops take days, so unworn items stay
                   tucked away while someone a few streets over is searching for
                   that exact product.
                 </p>
@@ -439,8 +445,8 @@ export function ExperienceStages() {
                 className="text-[13.5px] leading-[1.55]"
                 style={{ color: "var(--text-secondary)" }}
               >
-                From wrong-size footwear and unworn fashion to electronics,
-                kitchen gear, textbooks, and kids&apos; essentials—select a
+                From wrong size footwear and unworn fashion to electronics,
+                kitchen gear, textbooks, and kids&apos; essentials, select a
                 category to preview real local listings.
               </p>
             </div>
@@ -511,7 +517,7 @@ export function ExperienceStages() {
       <Stage
         id="nearby"
         beat="map-dive"
-        height={220}
+        height={145}
         back={
           <div className="h-full container-nearo flex items-center">
             <p
@@ -524,7 +530,7 @@ export function ExperienceStages() {
           </div>
         }
         front={
-          <div className="pt-[31svh] sm:pt-[29svh] pb-8 lg:py-0 lg:h-full container-nearo lg:flex lg:items-center">
+          <div className="pt-[25svh] pb-6 lg:py-0 lg:h-full container-nearo lg:flex lg:items-center">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 w-full items-center">
               <div
                 className="lg:col-span-6 lg:max-h-[calc(100svh-5.5rem)] lg:overflow-y-auto pointer-events-auto rounded-2xl border p-4 sm:p-6 space-y-3 sm:space-y-3.5 backdrop-blur-md"
@@ -575,13 +581,13 @@ export function ExperienceStages() {
                   className="text-[13px] leading-[1.5]"
                   style={{ color: "var(--text-secondary)" }}
                 >
-                  Browse verified items within walking or short-ride distance—filter
-                  by radius or category.
+                  Browse verified items within walking or short ride distance.
+                  Filter by radius or category.
                 </p>
 
                 <div className="space-y-2">
                   <label htmlFor="stage-radius-slider" className="sr-only">
-                    Filter Bengaluru listings within kilometres
+                    Filter nearby listings within kilometres
                   </label>
                   <div className="min-h-[32px] flex items-center">
                     <input
@@ -644,7 +650,7 @@ export function ExperienceStages() {
                       }}
                     >
                       No sample items in {nearbyCategory} within{" "}
-                      {radiusKm.toFixed(1)} km — select 5.0 km or switch category.
+                      {radiusKm.toFixed(1)} km. Select 5.0 km or switch category.
                     </p>
                   ) : (
                     filteredListings.map((item) => (
@@ -884,7 +890,7 @@ export function ExperienceStages() {
                   <div className="flex flex-wrap items-center gap-2">
                     <button
                       type="button"
-                      onClick={() => setActiveCategory(activeIdx === 1 ? 2 : 1)}
+                      onClick={() => setSmartMatchCategory(smartMatchIdx === 1 ? 2 : 1)}
                       className="text-[11px] font-mono-num px-2.5 py-1.5 rounded-md border cursor-pointer transition-colors hover:opacity-85"
                       style={{
                         backgroundColor: "var(--bg-surface)",
@@ -892,7 +898,7 @@ export function ExperienceStages() {
                         color: "var(--text-primary)",
                       }}
                     >
-                      Example: {activeIdx === 2 ? "iPhone 15" : "Sneakers UK 8"}
+                      Example: {smartMatchIdx === 2 ? "iPhone 15" : "Sneakers UK 8"}
                     </button>
                     <button
                       type="button"
@@ -921,19 +927,21 @@ export function ExperienceStages() {
                   className="font-display text-[22px] sm:text-[28px] font-medium leading-[1.15]"
                   style={{ color: "var(--text-primary)" }}
                 >
-                  A UK 7 shoe is never an &ldquo;exact match&rdquo; for UK 8
+                  {smartMatchIdx === 2
+                    ? "A 64 GB phone is never an \u201cexact match\u201d for 128 GB"
+                    : "A UK 7 shoe is never an \u201cexact match\u201d for UK 8"}
                 </h2>
                 <p
                   className="text-[13px] leading-[1.5]"
                   style={{ color: "var(--text-secondary)" }}
                 >
                   Hard filters lock category, model, size, budget, and 5 km
-                  distance before ranking nearby buyers—or let buyers post what
+                  distance before ranking nearby buyers, or let buyers post what
                   they want on the Need It board.
                 </p>
 
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-                  {activeCategory.matchNotes.map((m) => (
+                  {smartMatchCategory.matchNotes.map((m) => (
                     <div
                       key={`${m.distanceKm}-${m.text}`}
                       className="rounded-xl border p-3 space-y-1"
@@ -982,8 +990,9 @@ export function ExperienceStages() {
                       style={{ color: "var(--positive)" }}
                     />
                     <span>
-                      Excluded automatically: UK 7 buyer at 1.8 km is filtered
-                      out before ranking.
+                      {smartMatchIdx === 2
+                        ? "Excluded automatically: 64 GB request at 1.8 km is filtered out before ranking."
+                        : "Excluded automatically: UK 7 buyer at 1.8 km is filtered out before ranking."}
                     </span>
                   </p>
                 ) : (
@@ -1001,20 +1010,21 @@ export function ExperienceStages() {
                       className="shrink-0"
                     />
                     <span>
-                      Without strict lock: UK 7 mismatch at 1.8 km would mix
-                      into your buyer feed.
+                      {smartMatchIdx === 2
+                        ? "Without strict lock: 64 GB mismatch at 1.8 km would mix into your buyer feed."
+                        : "Without strict lock: UK 7 mismatch at 1.8 km would mix into your buyer feed."}
                     </span>
                   </p>
                 )}
 
                 <button
                   type="button"
-                  onClick={() => setActiveCategory(2)}
+                  onClick={() => setSmartMatchCategory(smartMatchIdx === 2 ? 1 : 2)}
                   className="w-full text-left rounded-xl border p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 cursor-pointer transition-colors duration-150"
                   style={{
                     backgroundColor: "var(--bg-surface)",
                     borderColor:
-                      activeIdx === 2 ? "var(--accent)" : "var(--border-strong)",
+                      smartMatchIdx === 2 ? "var(--accent)" : "var(--border-strong)",
                   }}
                 >
                   <div className="space-y-0.5">
@@ -1079,7 +1089,7 @@ export function ExperienceStages() {
                   className="font-display text-[22px] sm:text-[28px] font-medium leading-[1.15]"
                   style={{ color: "var(--text-primary)" }}
                 >
-                  Structured matching vs. bulletin-board noise
+                  Structured matching vs. bulletin board noise
                 </h2>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
@@ -1177,17 +1187,17 @@ export function ExperienceStages() {
                     {
                       title: "1. Agree a safe public spot",
                       detail:
-                        "Meet at a busy café, metro gate, or apartment visitor lobby—exact home addresses stay private.",
+                        "Meet at a busy café, metro gate, or apartment visitor lobby. Exact home addresses stay private.",
                     },
                     {
-                      title: "2. Time-limited reservation",
+                      title: "2. Time limited reservation",
                       detail:
-                        "One item can never be double-sold while a buyer is walking or riding over.",
+                        "One item can never be double sold while a buyer is walking or riding over.",
                     },
                     {
                       title: "3. Inspect, pay directly, confirm",
                       detail:
-                        "Direct UPI or cash payment at launch after in-person inspection; platform payments arrive in later phases.",
+                        "Direct UPI or cash payment at launch after in person inspection; platform payments arrive in later phases.",
                     },
                   ].map((step) => (
                     <div
@@ -1232,7 +1242,7 @@ export function ExperienceStages() {
                     className="inline-flex items-center gap-1 min-h-[36px] font-medium underline underline-offset-4"
                     style={{ color: "var(--accent-ink)" }}
                   >
-                    Join Bengaluru waitlist
+                    Join the waitlist
                     <ArrowRight size={13} strokeWidth={1.75} />
                   </a>
                 </div>

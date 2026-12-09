@@ -83,10 +83,10 @@ export const CATEGORY_COLOURWAYS: CategoryColourway[] = [
     savingLabel: "46% below MRP",
     pickupSpot: "Third Wave Coffee, 12th Main",
     description:
-      "Smart Match locks exact UK sizes and condition grades before ranking nearby buyers—so wrong sizes never waste a meetup.",
+      "Smart Match locks exact UK sizes and condition grades before ranking nearby buyers, so wrong sizes never waste a meetup.",
     marks: [
       { phrase: "locks exact UK sizes", note: "Hard filter: UK 7 is excluded from UK 8 matches" },
-      { phrase: "never waste a meetup", note: "Reserve hold prevents double-selling mid-trip" },
+      { phrase: "never waste a meetup", note: "Reserve hold prevents double selling mid trip" },
     ],
     matchNotes: [
       { distanceKm: 1.2, type: "Exact", text: "UK 8 white sneakers · Budget ₹3,800", splatColor: "#FF4832" },
@@ -110,7 +110,7 @@ export const CATEGORY_COLOURWAYS: CategoryColourway[] = [
     name: "Electronics",
     shortLabel: "TECH",
     stickerExtra: "Phones, keyboards & audio",
-    tagline: "Test ports, battery health, and box serials face-to-face.",
+    tagline: "Test ports, battery health, and box serials face to face.",
     sampleItem: "iPhone 15 · 128 GB + Earbuds",
     sampleCondition: "Like New",
     samplePriceInr: 35000,
@@ -120,7 +120,7 @@ export const CATEGORY_COLOURWAYS: CategoryColourway[] = [
     description:
       "Post an exact Need-It request with storage, condition floor, and max budget, then inspect the device and accessories at a bright metro gate.",
     marks: [
-      { phrase: "exact Need-It request", note: "Buyers post model, storage, and ₹35,000 cap" },
+      { phrase: "exact Need It request", note: "Buyers post model, storage, and ₹35,000 cap" },
       { phrase: "bright metro gate", note: "Home address is never shared on any listing" },
     ],
     matchNotes: [
@@ -156,7 +156,7 @@ export const CATEGORY_COLOURWAYS: CategoryColourway[] = [
       "Coffee kettles, desk lamps, ceramics, and unused housewarming gifts move cleanly across gated apartments and neighbouring streets.",
     marks: [
       { phrase: "unused housewarming gifts", note: "Brand New: sealed box or untouched packaging" },
-      { phrase: "gated apartments", note: "Apartment QR onboarding for tower-lobby handovers" },
+      { phrase: "gated apartments", note: "Apartment QR onboarding for tower lobby handovers" },
     ],
     matchNotes: [
       { distanceKm: 1.2, type: "Exact", text: "Gooseneck kettle · Ulsoor", splatColor: "#FF4832" },

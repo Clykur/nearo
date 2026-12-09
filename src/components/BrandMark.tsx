@@ -1,12 +1,18 @@
-import React, { useId } from "react";
+import React from "react";
 
 /**
  * Pure transparent-background Nearo loop-arrow "N" logo mark.
- * Uses evenodd fill so the "N" is cleanly punched out with zero background box.
+ * Uses a deterministic gradientId prop to stay 100% SSR/hydration identical
+ * while avoiding duplicate SVG gradient IDs across instances.
  */
-export function BrandMark({ size = 36 }: { size?: number }) {
-  const uid = useId();
-  const gradId = `nearo-loop-grad-${uid}`;
+export function BrandMark({
+  size = 36,
+  gradientId = "default",
+}: {
+  size?: number;
+  gradientId?: string;
+}) {
+  const gradId = `nearo-loop-grad-${gradientId}`;
 
   return (
     <svg

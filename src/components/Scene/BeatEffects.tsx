@@ -19,8 +19,6 @@ import { scrollState } from "@/lib/scrollState";
 export function BeatEffects() {
   const { camera } = useThree();
   const radarGroupRef = useRef<THREE.Group>(null);
-  const mapMeshRef = useRef<THREE.Mesh>(null);
-  const pinsRef = useRef<THREE.InstancedMesh>(null);
   const burstRef = useRef<THREE.InstancedMesh>(null);
   const reserveRingRef = useRef<THREE.Mesh>(null);
   const phoneGroupRef = useRef<THREE.Group>(null);
@@ -29,77 +27,7 @@ export function BeatEffects() {
   const dummy = useMemo(() => new THREE.Object3D(), []);
   const isPhone =
     typeof window !== "undefined" ? scrollState.viewportWidth < 768 : false;
-  const pinCount = isPhone ? 120 : 260;
   const burstCount = isPhone ? 18 : 36;
-
-  // Deterministic pin coordinates on the Bengaluru map grid
-  const pinData = useMemo(() => {
-    const arr: { x: number; y: number; phase: number; color: THREE.Color }[] = [];
-    for (let i = 0; i < pinCount; i++) {
-      const angle = i * 2.39996; // golden angle
-      const rad = 0.5 + Math.sqrt((i + 1) / pinCount) * 4.4;
-      const isExact = i % 3 !== 0;
-      arr.push({
-        x: Math.cos(angle) * rad * 1.35,
-        y: Math.sin(angle) * rad * 0.78,
-        phase: (i * 0.37) % (Math.PI * 2),
-        color: new THREE.Color(isExact ? "#FF4832" : "#929DA7"),
-      });
-    }
-    return arr;
-  }, [pinCount]);
-
-  // Stylised Bengaluru procedural map shader material
-  const mapMaterial = useMemo(() => {
-    return new THREE.ShaderMaterial({
-      transparent: true,
-      depthWrite: false,
-      uniforms: {
-        uTime: { value: 0 },
-        uDive: { value: 0 },
-        uDeep: { value: 0 },
-      },
-      vertexShader: `
-        varying vec2 vUv;
-        void main() {
-          vUv = uv;
-          gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
-        }
-      `,
-      fragmentShader: `
-        uniform float uTime;
-        uniform float uDive;
-        uniform float uDeep;
-        varying vec2 vUv;
-
-        void main() {
-          vec2 p = vUv * 2.0 - 1.0;
-          p.x *= 1.5;
-
-          // Subtle street grid + concentric ring roads
-          vec2 grid = abs(fract(vUv * 18.0 - 0.5) - 0.5) / fwidth(vUv * 18.0);
-          float gridLine = 1.0 - min(min(grid.x, grid.y), 1.0);
-
-          float dist = length(p);
-          float ring1 = smoothstep(0.015, 0.0, abs(dist - 0.35));
-          float ring2 = smoothstep(0.015, 0.0, abs(dist - 0.72));
-          float ring3 = smoothstep(0.018, 0.0, abs(dist - 1.08));
-
-          float pulse = smoothstep(0.03, 0.0, abs(dist - fract(uTime * 0.25) * 1.25));
-
-          vec3 baseCol = mix(vec3(0.09, 0.10, 0.11), vec3(0.06, 0.07, 0.08), uDeep);
-          vec3 lineCol = vec3(1.0, 0.28, 0.20);
-
-          float lines = gridLine * 0.18 + (ring1 + ring2) * 0.35 + ring3 * 0.65 + pulse * 0.45;
-          vec3 col = baseCol + lineCol * lines;
-
-          float edgeFade = smoothstep(1.45, 0.3, dist);
-          float alpha = uDive * 0.84 * edgeFade;
-          gl_FragColor = vec4(col, alpha);
-        }
-      `,
-    });
-  }, []);
 
   // Clean handover arc arching HIGH OVER the parcel top to the phone screen (never crossing the label)
   const arcGeometry = useMemo(() => {
@@ -151,8 +79,6 @@ export function BeatEffects() {
     const t = state.clock.elapsedTime;
     const vis = rig.sceneOpacity > 0.01 ? rig.sceneOpacity : 0;
     const radar = rig.radar * vis;
-    const dive = rig.dive * vis;
-    const deep = rig.deep * vis;
     const burst = rig.burst * vis;
     const orbit = rig.orbit * vis;
     const reserve = rig.reserve * vis;
@@ -187,35 +113,7 @@ export function BeatEffects() {
       }
     }
 
-    // 2. Stylised Bengaluru map sheet
-    if (mapMeshRef.current) {
-      mapMeshRef.current.visible = dive > 0.01;
-      mapMaterial.uniforms.uTime.value = t + Math.abs(rig.velocity) * 0.01;
-      mapMaterial.uniforms.uDive.value = dive;
-      mapMaterial.uniforms.uDeep.value = deep;
-    }
-
-    // 3. Instanced map pins
-    if (pinsRef.current) {
-      pinsRef.current.visible = deep > 0.02;
-      if (pinsRef.current.visible) {
-        for (let i = 0; i < pinCount; i++) {
-          const p = pinData[i];
-          const pulse = 0.75 + Math.sin(t * 3 + p.phase) * 0.25;
-          dummy.position.set(p.x, p.y, -1.6);
-          dummy.scale.setScalar(deep * 0.055 * pulse);
-          dummy.updateMatrix();
-          pinsRef.current.setMatrixAt(i, dummy.matrix);
-          pinsRef.current.setColorAt(i, p.color);
-        }
-        pinsRef.current.instanceMatrix.needsUpdate = true;
-        if (pinsRef.current.instanceColor) {
-          pinsRef.current.instanceColor.needsUpdate = true;
-        }
-      }
-    }
-
-    // 4. Smart Match burst + Orbit tokens centered around parcelX / parcelY
+    // 2. Smart Match burst + Orbit tokens centered around parcelX / parcelY
     const stormAmount = Math.max(burst, orbit);
     if (burstRef.current) {
       burstRef.current.visible = stormAmount > 0.01;
@@ -296,27 +194,6 @@ export function BeatEffects() {
           </mesh>
         ))}
       </group>
-
-      {/* Bengaluru map plane */}
-      <mesh
-        ref={mapMeshRef}
-        visible={false}
-        position={[0, 0, -1.8]}
-        scale={[14, 9, 1]}
-        material={mapMaterial}
-      >
-        <planeGeometry args={[1, 1]} />
-      </mesh>
-
-      {/* Map pins instanced mesh */}
-      <instancedMesh
-        ref={pinsRef}
-        args={[undefined, undefined, pinCount]}
-        visible={false}
-      >
-        <sphereGeometry args={[1, 10, 10]} />
-        <meshBasicMaterial />
-      </instancedMesh>
 
       {/* Smart Match burst / orbit tokens */}
       <instancedMesh

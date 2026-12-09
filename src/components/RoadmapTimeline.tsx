@@ -19,7 +19,7 @@ export function RoadmapTimeline() {
         <Reveal>
           <div className="max-w-2xl space-y-3">
             <p className="text-[12px] font-mono-num" style={{ color: "var(--accent-ink)" }}>
-              10 · Roadmap
+              09 · Roadmap
             </p>
             <h2
               id="roadmap-heading"

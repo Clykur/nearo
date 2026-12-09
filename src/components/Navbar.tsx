@@ -5,7 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
 import { BRAND } from "@/config/brand";
-import { BrandMark } from "./BrandMark";
+import { BrandLogoLink } from "./BrandLogoLink";
 
 export function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -51,24 +51,12 @@ export function Navbar() {
       }}
     >
       <div className="container-nearo h-16 flex items-center justify-between gap-3">
-        <Link
-          href={isHome ? "#" : "/"}
+        <BrandLogoLink
+          size={34}
+          gradientId="navbar"
+          onNavigate={() => setMobileOpen(false)}
           className="inline-flex items-center gap-2.5 text-[17px] font-semibold tracking-[-0.02em] shrink-0"
-          style={{ color: "var(--text-primary)" }}
-        >
-          <BrandMark size={34} />
-          <span className="font-display">{BRAND.name}</span>
-          <span
-            className="hidden sm:inline-block text-[12px] font-normal px-2 py-0.5 rounded-md border"
-            style={{
-              backgroundColor: "var(--bg-surface)",
-              borderColor: "var(--border-strong)",
-              color: "var(--text-secondary)",
-            }}
-          >
-            {BRAND.city} pilot
-          </span>
-        </Link>
+        />
 
         <nav aria-label="Primary navigation" className="hidden lg:flex items-center gap-6">
           {BRAND.navLinks.map((link) => (

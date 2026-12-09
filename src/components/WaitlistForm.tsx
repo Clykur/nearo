@@ -3,8 +3,6 @@
 import React, { useState } from "react";
 import { ArrowRight, CheckCircle2, Loader2 } from "lucide-react";
 import { BRAND } from "@/config/brand";
-import { BENGALURU_NEIGHBOURHOODS } from "@/config/data";
-import { CustomSelect } from "./CustomSelect";
 
 interface WaitlistFormProps {
   variant?: "hero" | "final";
@@ -22,9 +20,8 @@ export function WaitlistForm({
   inputId = "waitlist-email",
 }: WaitlistFormProps) {
   const [email, setEmail] = useState("");
-  const [neighbourhood, setNeighbourhood] = useState<string>(
-    BENGALURU_NEIGHBOURHOODS[0].name
-  );
+  const [neighbourhood, setNeighbourhood] = useState<string>("");
+  const [submittedArea, setSubmittedArea] = useState<string>(BRAND.city);
   const [role, setRole] = useState<"both" | "buyer" | "seller">("both");
   const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
   const [message, setMessage] = useState("");
@@ -38,6 +35,7 @@ export function WaitlistForm({
       return;
     }
 
+    const cleanArea = neighbourhood.trim() || BRAND.city;
     setStatus("submitting");
     setMessage("");
 
@@ -45,7 +43,12 @@ export function WaitlistForm({
       const res = await fetch("/api/waitlist", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email: trimmed, neighbourhood, role }),
+        body: JSON.stringify({
+          email: trimmed,
+          neighbourhood: cleanArea,
+          role,
+          source: variant === "hero" ? "Hero" : "CTA",
+        }),
       });
       const data = (await res.json()) as { ok?: boolean; message?: string; error?: string };
 
@@ -55,8 +58,9 @@ export function WaitlistForm({
         return;
       }
 
+      setSubmittedArea(cleanArea);
       setStatus("success");
-      setMessage(data.message ?? "You are on the Bengaluru pilot waitlist.");
+      setMessage(data.message ?? "You are on the early access waitlist.");
       setEmail("");
     } catch {
       setStatus("error");
@@ -87,7 +91,7 @@ export function WaitlistForm({
           </p>
           <p style={{ color: "var(--text-secondary)" }}>
             Neighbourhood priority:{" "}
-            <span className="font-medium">{neighbourhood}</span>
+            <span className="font-medium">{submittedArea}</span>
             {variant === "final" && (
               <>
                 {" "}
@@ -121,7 +125,7 @@ export function WaitlistForm({
           }}
         >
           <label htmlFor={inputId} className="sr-only">
-            Email address for Bengaluru waitlist
+            Email address for waitlist
           </label>
           <input
             id={inputId}
@@ -169,7 +173,7 @@ export function WaitlistForm({
           </p>
         ) : (
           <p className="mt-2.5 text-[13px]" style={{ color: "var(--text-muted)" }}>
-            Free listings at launch · Bengaluru pilot opening neighbourhood by neighbourhood
+            Free listings at launch · Opening neighbourhood by neighbourhood
           </p>
         )}
       </form>
@@ -179,23 +183,30 @@ export function WaitlistForm({
   return (
     <form onSubmit={handleSubmit} noValidate className="w-full max-w-2xl mx-auto space-y-4">
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-        <CustomSelect
-          id={`${inputId}-neighbourhood`}
-          label="Bengaluru neighbourhood"
-          value={neighbourhood}
-          onChange={setNeighbourhood}
-          options={[
-            ...BENGALURU_NEIGHBOURHOODS.map((n) => ({
-              value: n.name,
-              label: n.name,
-              meta: n.wave,
-            })),
-            {
-              value: "Other Bengaluru locality",
-              label: "Other Bengaluru locality",
-            },
-          ]}
-        />
+        <div>
+          <label
+            htmlFor={`${inputId}-neighbourhood`}
+            className="block text-[13px] font-medium mb-1.5"
+            style={{ color: "var(--text-secondary)" }}
+          >
+            Your neighbourhood
+          </label>
+          <input
+            id={`${inputId}-neighbourhood`}
+            type="text"
+            autoComplete="address-level2"
+            disabled={status === "submitting"}
+            value={neighbourhood}
+            onChange={(e) => setNeighbourhood(e.target.value)}
+            placeholder="e.g. Indiranagar, Koramangala"
+            className="w-full h-11 min-h-[44px] px-3.5 rounded-xl border text-[14px] transition-colors focus:border-[var(--accent)] disabled:opacity-60"
+            style={{
+              backgroundColor: "var(--bg-surface)",
+              borderColor: "var(--border-strong)",
+              color: "var(--text-primary)",
+            }}
+          />
+        </div>
         <div>
           <span
             className="block text-[13px] font-medium mb-1.5"
@@ -242,7 +253,7 @@ export function WaitlistForm({
         </div>
       </div>
 
-      <div className="flex flex-col sm:flex-row gap-2.5">
+      <div className="flex flex-col sm:flex-row lg:flex-col xl:flex-row gap-2.5">
         <label htmlFor={inputId} className="sr-only">
           Email address
         </label>
@@ -261,7 +272,7 @@ export function WaitlistForm({
           placeholder="Enter your email address"
           aria-invalid={status === "error"}
           aria-describedby={status === "error" ? `${inputId}-error` : undefined}
-          className="w-full sm:flex-1 h-12 min-h-[48px] px-4 rounded-xl border text-[15px] transition-colors focus:border-[var(--accent)] disabled:opacity-60"
+          className="w-full sm:flex-1 lg:w-full lg:flex-none xl:flex-1 h-12 min-h-[48px] px-4 rounded-xl border text-[15px] transition-colors focus:border-[var(--accent)] disabled:opacity-60"
           style={{
             backgroundColor: "var(--bg-surface)",
             borderColor: status === "error" ? "var(--negative)" : "var(--border-strong)",
@@ -271,7 +282,7 @@ export function WaitlistForm({
         <button
           type="submit"
           disabled={status === "submitting"}
-          className="w-full sm:w-auto h-12 min-h-[48px] px-6 rounded-full text-[14px] font-medium inline-flex items-center justify-center gap-2 shrink-0 cursor-pointer transition-[background-color,transform,opacity] duration-150 hover:opacity-90 active:scale-[0.98] disabled:opacity-60"
+          className="w-full sm:w-auto lg:w-full xl:w-auto h-12 min-h-[48px] px-6 rounded-full text-[14px] font-medium inline-flex items-center justify-center gap-2 shrink-0 cursor-pointer transition-[background-color,transform,opacity] duration-150 hover:opacity-90 active:scale-[0.98] disabled:opacity-60"
           style={{
             backgroundColor: "var(--btn-primary-bg)",
             color: "var(--btn-primary-fg)",

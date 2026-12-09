@@ -15,6 +15,7 @@ export interface ParcelPose {
 export interface RigState {
   can: ParcelPose;
   intro: number;
+  productMode: number;
   story: number;
   range: number;
   radar: number;
@@ -42,6 +43,7 @@ export interface RigState {
 export const RIG_DEFAULTS: Readonly<RigState> = {
   can: { x: 0, y: 0.02, s: 1, rx: 0.26, ry: -0.46, rz: -0.04 },
   intro: 0,
+  productMode: 1,
   story: 0,
   range: 0,
   radar: 0,
@@ -69,6 +71,7 @@ export const RIG_DEFAULTS: Readonly<RigState> = {
 export const rig: RigState = {
   can: { ...RIG_DEFAULTS.can },
   intro: 0,
+  productMode: 1,
   story: 0,
   range: 0,
   radar: 0,
@@ -102,6 +105,7 @@ export function resetRig(): void {
   rig.can.rz = RIG_DEFAULTS.can.rz;
 
   rig.intro = 0;
+  rig.productMode = 1;
   rig.story = 0;
   rig.range = 0;
   rig.radar = 0;

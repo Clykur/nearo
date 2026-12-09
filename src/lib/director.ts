@@ -25,15 +25,15 @@ const POSE_SETS: Record<PoseMode, BeatPoseMap> = {
   desktop: {
     // Card left + switcher bottom-right -> parcel cleanly in upper-right open space above switcher
     hero: { x: 0.24, y: 0.17, s: 0.58, rx: 0.26, ry: -0.44, rz: -0.04 },
-    // Card left -> parcel glides across to right half
-    story: { x: 0.25, y: 0.02, s: 0.72, rx: 0.22, ry: 0.48, rz: 0.05 },
-    // Multi-category recommerce -> parcel DEAD CENTER above 6 cards
+    // Card left -> Nearo kraft package box glides in upright on right half
+    story: { x: 0.25, y: 0.02, s: 0.74, rx: 0.24, ry: -0.38, rz: 0.03 },
+    // Multi-category recommerce -> sculpted 3D category product DEAD CENTER above 6 cards
     range: { x: 0.0, y: 0.04, s: 0.62, rx: 0.24, ry: Math.PI * 1.95, rz: -0.04 },
-    // Card left -> parcel sweeps right and dives into Bengaluru map
-    radar: { x: 0.25, y: 0.02, s: 0.70, rx: 0.30, ry: 0.42, rz: 0.05 },
-    dive: { x: 0.26, y: -0.02, s: 0.56, rx: 0.46, ry: 0.90, rz: 0.09 },
-    // Card left -> parcel turns back-side listing sheet on right
-    read: { x: 0.25, y: 0.02, s: 0.80, rx: 0.05, ry: Math.PI - 0.16, rz: 0.02 },
+    // Card left -> package box sweeps right with open/close flap motion
+    radar: { x: 0.25, y: 0.02, s: 0.72, rx: 0.30, ry: -0.34, rz: 0.03 },
+    dive: { x: 0.26, y: -0.02, s: 0.62, rx: 0.36, ry: -0.28, rz: 0.04 },
+    // Card left -> open box angled to showcase looping 3D product packing video
+    read: { x: 0.25, y: -0.04, s: 0.78, rx: 0.38, ry: -0.26, rz: 0.02 },
     // Card right -> parcel sweeps to LEFT open space and keeps rotating
     spot: { x: -0.26, y: 0.02, s: 0.72, rx: 0.18, ry: Math.PI * 2 - 0.34, rz: -0.04 },
     burst: { x: -0.26, y: 0.02, s: 0.70, rx: 0.22, ry: Math.PI * 2 + 0.38, rz: -0.05 },
@@ -45,11 +45,11 @@ const POSE_SETS: Record<PoseMode, BeatPoseMap> = {
   },
   mobile: {
     hero: { x: 0.0, y: 0.23, s: 0.44, rx: 0.24, ry: -0.42, rz: -0.03 },
-    story: { x: 0.0, y: 0.25, s: 0.40, rx: 0.20, ry: 0.45, rz: 0.04 },
+    story: { x: 0.0, y: 0.25, s: 0.42, rx: 0.24, ry: -0.34, rz: 0.02 },
     range: { x: 0.0, y: 0.24, s: 0.42, rx: 0.22, ry: Math.PI * 1.9, rz: -0.03 },
-    radar: { x: 0.0, y: 0.25, s: 0.40, rx: 0.28, ry: 0.38, rz: 0.04 },
-    dive: { x: 0.0, y: 0.25, s: 0.35, rx: 0.42, ry: 0.82, rz: 0.06 },
-    read: { x: 0.0, y: 0.25, s: 0.42, rx: 0.05, ry: Math.PI - 0.12, rz: 0.01 },
+    radar: { x: 0.0, y: 0.25, s: 0.42, rx: 0.28, ry: -0.32, rz: 0.02 },
+    dive: { x: 0.0, y: 0.25, s: 0.38, rx: 0.34, ry: -0.26, rz: 0.03 },
+    read: { x: 0.0, y: 0.24, s: 0.44, rx: 0.36, ry: -0.24, rz: 0.01 },
     spot: { x: 0.0, y: 0.25, s: 0.40, rx: 0.16, ry: Math.PI * 2 - 0.28, rz: -0.03 },
     burst: { x: 0.0, y: 0.25, s: 0.39, rx: 0.18, ry: Math.PI * 2 + 0.32, rz: -0.03 },
     orbit: { x: 0.0, y: 0.25, s: 0.38, rx: 0.18, ry: Math.PI * 2 + 1.15, rz: 0.03 },
@@ -58,11 +58,11 @@ const POSE_SETS: Record<PoseMode, BeatPoseMap> = {
   },
   shortMobile: {
     hero: { x: 0.0, y: 0.24, s: 0.38, rx: 0.24, ry: -0.40, rz: -0.02 },
-    story: { x: 0.0, y: 0.26, s: 0.35, rx: 0.18, ry: 0.40, rz: 0.03 },
+    story: { x: 0.0, y: 0.26, s: 0.36, rx: 0.22, ry: -0.32, rz: 0.02 },
     range: { x: 0.0, y: 0.24, s: 0.36, rx: 0.20, ry: Math.PI * 1.9, rz: -0.02 },
-    radar: { x: 0.0, y: 0.26, s: 0.34, rx: 0.26, ry: 0.35, rz: 0.03 },
-    dive: { x: 0.0, y: 0.26, s: 0.30, rx: 0.40, ry: 0.80, rz: 0.05 },
-    read: { x: 0.0, y: 0.26, s: 0.38, rx: 0.04, ry: Math.PI - 0.10, rz: 0.01 },
+    radar: { x: 0.0, y: 0.26, s: 0.36, rx: 0.26, ry: -0.30, rz: 0.02 },
+    dive: { x: 0.0, y: 0.26, s: 0.32, rx: 0.32, ry: -0.24, rz: 0.03 },
+    read: { x: 0.0, y: 0.25, s: 0.38, rx: 0.34, ry: -0.22, rz: 0.01 },
     spot: { x: 0.0, y: 0.26, s: 0.35, rx: 0.14, ry: Math.PI * 2 - 0.25, rz: -0.02 },
     burst: { x: 0.0, y: 0.26, s: 0.34, rx: 0.16, ry: Math.PI * 2 + 0.30, rz: -0.02 },
     orbit: { x: 0.0, y: 0.26, s: 0.34, rx: 0.16, ry: Math.PI * 2 + 1.10, rz: 0.02 },
@@ -157,22 +157,31 @@ export function buildDirector(): void {
       },
       bHero.top
     );
+    // Smooth transition: Hero 3D product -> Story Nearo package box
+    const heroToStoryStart = bHero.top + (bStory.top - bHero.top) * 0.45;
+    const heroToStoryDur = Math.max(1, (bStory.top - bHero.top) * 0.5);
+    tl.to(
+      rig,
+      { productMode: 0, duration: heroToStoryDur, ease: "none" },
+      heroToStoryStart
+    );
   }
 
   if (bStory) {
+    const storyLead = bHero ? bHero.top + (bStory.top - bHero.top) * 0.72 : bStory.top;
     tl.to(
       rig,
-      { story: 1, duration: bStory.pinned * 0.65, ease: "none" },
-      bStory.top + bStory.pinned * 0.05
+      { story: 1, duration: bStory.top + bStory.pinned * 0.15 - storyLead, ease: "none" },
+      storyLead
     );
     tl.to(
       rig,
-      { story: 0, duration: bStory.pinned * 0.25, ease: "none" },
-      bStory.top + bStory.pinned * 0.78
+      { story: 0, duration: bStory.pinned * 0.22, ease: "none" },
+      bStory.top + bStory.pinned * 0.80
     );
   }
 
-  // Story -> Centered Category Tour
+  // Story -> Centered Category Tour (Box -> 3D Category Products)
   if (bStory && bRange) {
     tl.to(
       rig.can,
@@ -183,20 +192,29 @@ export function buildDirector(): void {
       },
       bStory.top + bStory.pinned * 0.4
     );
+    const storyToRangeStart = bStory.top + bStory.pinned * 0.72;
+    const storyToRangeDur = Math.max(1, bRange.top + bRange.pinned * 0.06 - storyToRangeStart);
     tl.to(
       rig,
-      { range: 1, duration: bRange.pinned * 0.9, ease: "none" },
-      bRange.top
+      { productMode: 1, duration: storyToRangeDur, ease: "none" },
+      storyToRangeStart
     );
     tl.to(
       rig,
-      { range: 0, duration: bRange.pinned * 0.1, ease: "none" },
-      bRange.top + bRange.pinned * 0.92
+      { range: 1, duration: bRange.pinned * 0.88, ease: "none" },
+      bRange.top
     );
   }
 
-  // Categories -> Radar & Bengaluru Map Dive
+  // Categories -> Nearby 5 km Package Box (3D Category Products -> Package Box; stays Package Box onward)
   if (bRange && bMap) {
+    const rangeToMapStart = bRange.top + bRange.pinned * 0.86;
+    const rangeToMapDur = Math.max(1, bMap.top + bMap.pinned * 0.14 - rangeToMapStart);
+    tl.to(
+      rig,
+      { productMode: 0, duration: rangeToMapDur, ease: "none" },
+      rangeToMapStart
+    );
     tl.to(
       rig.can,
       {
@@ -209,7 +227,7 @@ export function buildDirector(): void {
     tl.to(
       rig,
       { radar: 1, duration: bMap.pinned * 0.35, ease: "none" },
-      bMap.top
+      bRange.top + bRange.pinned * 0.9
     );
     tl.to(
       rig.can,
@@ -233,11 +251,11 @@ export function buildDirector(): void {
     tl.to(
       rig,
       { radar: 0, dive: 0, deep: 0, duration: bMap.pinned * 0.18, ease: "none" },
-      bMap.top + bMap.pinned * 0.9
+      bMap.top + bMap.pinned * 0.96
     );
   }
 
-  // Map Dive -> Read Listing (Safety & Condition)
+  // Map Dive -> Read / Trust & Safety Packing Video
   if (bMap && bRead) {
     tl.to(
       rig.can,
@@ -250,8 +268,8 @@ export function buildDirector(): void {
     );
     tl.to(
       rig,
-      { read: 1, duration: bRead.pinned * 0.25, ease: "none" },
-      bRead.top + bRead.pinned * 0.05
+      { read: 1, duration: bRead.pinned * 0.22, ease: "none" },
+      bMap.top + bMap.pinned * 0.94
     );
     tl.to(
       rig,
@@ -260,12 +278,12 @@ export function buildDirector(): void {
     );
     tl.to(
       rig,
-      { read: 0, readLineH: 0, duration: bRead.pinned * 0.18, ease: "none" },
+      { read: 0, readLineH: 0, duration: bRead.pinned * 0.16, ease: "none" },
       bRead.top + bRead.pinned * 0.85
     );
   }
 
-  // Read -> Smart Match (Spot -> Burst)
+  // Read -> Smart Match (Package Box -> 3D Product Illustration)
   if (bRead && bMatch) {
     tl.to(
       rig.can,
@@ -275,6 +293,13 @@ export function buildDirector(): void {
         ease: "none",
       },
       bRead.top + bRead.pinned * 0.6
+    );
+    const readToMatchStart = bRead.top + bRead.pinned * 0.78;
+    const readToMatchDur = Math.max(1, bMatch.top + bMatch.pinned * 0.12 - readToMatchStart);
+    tl.to(
+      rig,
+      { productMode: 1, duration: readToMatchDur, ease: "none" },
+      readToMatchStart
     );
     tl.to(
       rig,
@@ -307,8 +332,15 @@ export function buildDirector(): void {
     );
   }
 
-  // Smart Match -> Comparison Orbit
+  // Smart Match -> Comparison Orbit (3D Product Illustration -> Package Box)
   if (bMatch && bCompare) {
+    const matchToCompareStart = bMatch.top + bMatch.pinned * 0.86;
+    const matchToCompareDur = Math.max(1, bCompare.top + bCompare.pinned * 0.12 - matchToCompareStart);
+    tl.to(
+      rig,
+      { productMode: 0, duration: matchToCompareDur, ease: "none" },
+      matchToCompareStart
+    );
     tl.to(
       rig.can,
       {
@@ -344,7 +376,7 @@ export function buildDirector(): void {
     tl.to(
       rig,
       { reserve: 1, phone: 1, phoneY: 0, duration: bHandover.pinned * 0.35, ease: "none" },
-      bHandover.top + bHandover.pinned * 0.05
+      bHandover.top
     );
     tl.to(
       rig.can,

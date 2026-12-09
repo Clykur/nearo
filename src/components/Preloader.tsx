@@ -131,7 +131,7 @@ export function Preloader() {
       }}
     >
       {/* Nearo logo during preloader */}
-      <BrandMark size={108} />
+      <BrandMark size={108} gradientId="preloader" />
 
       <div className="text-center space-y-2">
         <p className="font-display text-[20px] font-semibold tracking-[-0.02em]">

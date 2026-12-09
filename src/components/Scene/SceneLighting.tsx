@@ -23,21 +23,21 @@ export function SceneLighting() {
 
   useFrame(() => {
     const r = rig.read;
-    // House lights dim slightly during the dark "read" stage while rim lights ramp on
+    // Keep studio lighting crisp during the Trust & Safety 3D packing loop while adding subtle rim highlights
     if (ambientRef.current) {
-      ambientRef.current.intensity = THREE.MathUtils.lerp(0.5, 0.22, r);
+      ambientRef.current.intensity = THREE.MathUtils.lerp(0.5, 0.45, r);
     }
     if (keyRef.current) {
-      keyRef.current.intensity = THREE.MathUtils.lerp(1.6, 0.72, r);
+      keyRef.current.intensity = THREE.MathUtils.lerp(1.6, 1.45, r);
     }
     if (fillRef.current) {
-      fillRef.current.intensity = THREE.MathUtils.lerp(0.95, 0.35, r);
+      fillRef.current.intensity = THREE.MathUtils.lerp(0.95, 0.8, r);
     }
     if (rimTealRef.current) {
-      rimTealRef.current.intensity = r * 14;
+      rimTealRef.current.intensity = r * 5;
     }
     if (rimCoralRef.current) {
-      rimCoralRef.current.intensity = r * 12;
+      rimCoralRef.current.intensity = r * 4;
     }
   });
 

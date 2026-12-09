@@ -28,5 +28,5 @@ export const BRAND = {
     { label: "How it works", href: "#how-it-works" },
     { label: "Roadmap", href: "#roadmap" },
   ],
-  ctaLabel: "Join the Bengaluru waitlist",
+  ctaLabel: "Join the waitlist",
 } as const;

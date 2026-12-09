@@ -24,7 +24,7 @@ export function FaqAccordion() {
         <Reveal className="lg:col-span-4">
           <div className="space-y-3">
             <p className="text-[12px] font-mono-num" style={{ color: "var(--accent-ink)" }}>
-              12 · Frequently asked questions
+              10 · Frequently asked questions
             </p>
             <h2
               id="faq-heading"
@@ -34,8 +34,8 @@ export function FaqAccordion() {
               Practical details before you join
             </h2>
             <p className="text-[14px] leading-[1.6]" style={{ color: "var(--text-secondary)" }}>
-              Everything about pilot pricing, direct handover payments, location
-              privacy, and neighbourhood rollout.
+              Everything about launch pricing, direct handover payments, location
+              privacy, and local availability.
             </p>
           </div>
         </Reveal>

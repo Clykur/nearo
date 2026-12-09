@@ -2,6 +2,7 @@ import { CATEGORY_COLOURWAYS } from "@/config/categories";
 
 export interface ExperienceStoreState {
   activeCategoryIndex: number;
+  smartMatchIndex: 1 | 2;
   direction: 1 | -1;
   ready: boolean;
   entered: boolean;
@@ -11,6 +12,7 @@ type Listener = (state: ExperienceStoreState) => void;
 
 const state: ExperienceStoreState = {
   activeCategoryIndex: 1, // Start on Footwear (White Sneakers UK 8)
+  smartMatchIndex: 1, // Footwear (Sneakers UK 8) by default in Smart Match
   direction: 1,
   ready: false,
   entered: false,
@@ -55,6 +57,12 @@ export function setActiveCategory(index: number, dir?: 1 | -1): void {
     document.documentElement.style.setProperty("--parcel-accent", cat.colors.field);
   }
 
+  notify();
+}
+
+export function setSmartMatchCategory(index: 1 | 2): void {
+  if (state.smartMatchIndex === index) return;
+  state.smartMatchIndex = index;
   notify();
 }
 
