@@ -11,10 +11,8 @@ interface StageProps {
 
 /**
  * Scroll-driven Stage section.
- * Contains two sticky 100svh panels:
- *  - `back` (z-[1], behind the fixed WebGL Canvas at z-[2])
- *  - `front` (z-[3], above the fixed WebGL Canvas)
- * Both stay pinned while the section scrolls past.
+ * - Mobile / portrait tablet / short landscape: natural document flow (no vertical clipping).
+ * - Desktop (`>=1024px` and `>=640px` tall): two sticky `100svh` panels sandwiching the fixed WebGL Canvas.
  */
 export function Stage({
   id,
@@ -28,21 +26,16 @@ export function Stage({
     <section
       id={id}
       data-stage-beat={beat}
-      className={`relative w-full ${className}`}
-      style={{ height: `${height}svh` }}
+      className={`stage-section ${className}`}
+      style={{ "--stage-height": `${height}svh` } as React.CSSProperties}
     >
       {/* Back layer: behind 3D canvas */}
-      <div
-        aria-hidden="true"
-        className="sticky top-0 h-[100svh] w-full z-[1] pointer-events-none overflow-hidden"
-      >
+      <div aria-hidden="true" className="stage-back">
         {back}
       </div>
 
       {/* Front layer: above 3D canvas */}
-      <div className="sticky top-0 h-[100svh] w-full z-[3] pointer-events-none -mt-[100svh] overflow-hidden">
-        {front}
-      </div>
+      <div className="stage-front">{front}</div>
     </section>
   );
 }

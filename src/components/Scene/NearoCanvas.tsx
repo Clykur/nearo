@@ -37,10 +37,11 @@ export function NearoCanvas() {
 
   useEffect(() => {
     setMounted(true);
-    setWebglSupported(detectWebGLSupport());
+    const supported = detectWebGLSupport();
+    setWebglSupported(supported);
     const rm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     setReducedMotion(rm);
-    if (rm || !detectWebGLSupport()) {
+    if (rm || !supported) {
       setSceneReady(true);
     }
 

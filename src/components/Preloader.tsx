@@ -47,8 +47,8 @@ export function Preloader() {
     };
 
     const introTween = gsap.to(counter, {
-      val: 86,
-      duration: 1.5,
+      val: 88,
+      duration: 1.1,
       ease: "power2.out",
       onUpdate: () => {
         const n = Math.round(counter.val);
@@ -64,7 +64,7 @@ export function Preloader() {
 
       gsap.to(counter, {
         val: 100,
-        duration: 0.35,
+        duration: 0.25,
         ease: "power2.out",
         onUpdate: () => {
           const n = Math.round(counter.val);
@@ -77,9 +77,10 @@ export function Preloader() {
             setHidden(true);
             return;
           }
+          gateRef.current.style.pointerEvents = "none";
           gsap.to(gateRef.current, {
             clipPath: "inset(0% 0% 100% 0%)",
-            duration: 0.85,
+            duration: 0.6,
             ease: "expo.inOut",
             onComplete: () => {
               setPreloaderEntered(true);
@@ -102,12 +103,12 @@ export function Preloader() {
       }
     });
 
-    // Safety cap: never block entry longer than 2.6s even on throttled hardware
+    // Safety cap: never block entry longer than 1.8s even on throttled hardware
     const fallbackTimer = setTimeout(() => {
       fontsDone = true;
       sceneDone = true;
       tryFinish();
-    }, 2600);
+    }, 1800);
 
     return () => {
       introTween.kill();

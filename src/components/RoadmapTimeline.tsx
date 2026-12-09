@@ -18,8 +18,8 @@ export function RoadmapTimeline() {
       <div className="container-nearo space-y-10 sm:space-y-12">
         <Reveal>
           <div className="max-w-2xl space-y-3">
-            <p className="text-[13px] font-medium" style={{ color: "var(--accent-ink)" }}>
-              Roadmap
+            <p className="text-[12px] font-mono-num" style={{ color: "var(--accent-ink)" }}>
+              10 · Roadmap
             </p>
             <h2
               id="roadmap-heading"
@@ -35,9 +35,9 @@ export function RoadmapTimeline() {
           {ROADMAP_STAGES.map((item, idx) => {
             const isCurrent = idx === 0;
             return (
-              <Reveal key={item.stage} delay={idx * 0.05}>
+              <Reveal key={item.stage} delay={idx * 0.05} className="h-full">
                 <div
-                  className="h-full rounded-2xl border p-6 flex flex-col justify-between gap-5"
+                  className="h-full rounded-2xl border p-6 flex flex-col justify-between gap-5 transition-colors duration-150 hover:border-[var(--border-strong)]"
                   style={{
                     backgroundColor: "var(--bg-surface)",
                     borderColor: isCurrent

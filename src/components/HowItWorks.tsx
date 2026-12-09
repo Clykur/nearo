@@ -20,8 +20,8 @@ export function HowItWorks() {
       <div className="container-nearo space-y-8 sm:space-y-10">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6">
           <div className="max-w-xl space-y-3">
-            <p className="text-[13px] font-medium" style={{ color: "var(--accent-ink)" }}>
-              How it works
+            <p className="text-[12px] font-mono-num" style={{ color: "var(--accent-ink)" }}>
+              08 · How it works
             </p>
             <h2
               id="how-it-works-heading"
@@ -83,7 +83,7 @@ export function HowItWorks() {
           {steps.map((item, idx) => (
             <div
               key={`${tab}-${item.step}`}
-              className="rounded-xl border p-5 space-y-2"
+              className="rounded-xl border p-5 space-y-2 transition-colors duration-150 hover:border-[var(--border-strong)]"
               style={{
                 backgroundColor: "var(--bg-surface)",
                 borderColor: "var(--border-hairline)",
@@ -97,7 +97,7 @@ export function HowItWorks() {
                     color: "var(--accent-ink)",
                   }}
                 >
-                  Step 0{idx + 1}
+                  Step {String(idx + 1).padStart(2, "0")}
                 </span>
               </div>
               <h3

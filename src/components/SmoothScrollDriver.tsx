@@ -62,8 +62,9 @@ export function SmoothScrollDriver() {
       window.addEventListener("scroll", onNativeScroll, { passive: true });
     }
 
-    // Pointer parallax tracking (-1..1)
+    // Mouse pointer parallax tracking (-1..1); ignore touch drags to prevent unwanted tilt
     const onPointerMove = (e: PointerEvent) => {
+      if (e.pointerType !== "mouse") return;
       const vw = Math.max(1, scrollState.viewportWidth);
       const vh = Math.max(1, scrollState.viewportHeight);
       rig.pointerX = (e.clientX / vw) * 2 - 1;
@@ -79,9 +80,10 @@ export function SmoothScrollDriver() {
       buildDirector();
     });
 
-    // Debounced resize handler (180ms). Ignore height-only resize on touch devices.
+    // Debounced resize handler (180ms). Ignore small height-only URL-bar resizes on touch devices.
     let resizeTimer: ReturnType<typeof setTimeout> | null = null;
     let prevWidth = scrollState.viewportWidth;
+    let prevHeight = scrollState.viewportHeight;
 
     const onResize = () => {
       if (resizeTimer) clearTimeout(resizeTimer);
@@ -89,10 +91,15 @@ export function SmoothScrollDriver() {
         const nextWidth = window.innerWidth || 1440;
         const nextHeight = window.innerHeight || 900;
 
-        if (isTouch && nextWidth === prevWidth) {
+        if (
+          isTouch &&
+          nextWidth === prevWidth &&
+          Math.abs(nextHeight - prevHeight) < 120
+        ) {
           return;
         }
         prevWidth = nextWidth;
+        prevHeight = nextHeight;
         scrollState.viewportWidth = nextWidth;
         scrollState.viewportHeight = nextHeight;
         scrollState.scrollY = window.scrollY || 0;

@@ -27,7 +27,7 @@ export function FinalCta() {
             }}
           >
             <div className="space-y-3 max-w-2xl mx-auto">
-              <p className="text-[13px] font-medium" style={{ color: "var(--accent-ink)" }}>
+              <p className="text-[12px] font-mono-num" style={{ color: "var(--accent-ink)" }}>
                 {BRAND.campaignTitle} · {BRAND.city} Pilot
               </p>
               <h2

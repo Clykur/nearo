@@ -6,6 +6,7 @@ import {
   ArrowLeft,
   ArrowRight,
   Check,
+  CheckCircle2,
   Clock,
   MapPin,
   Minus,
@@ -13,9 +14,7 @@ import {
   SlidersHorizontal,
 } from "lucide-react";
 import { BRAND } from "@/config/brand";
-import {
-  CATEGORY_COLOURWAYS,
-} from "@/config/categories";
+import { CATEGORY_COLOURWAYS } from "@/config/categories";
 import {
   COMPARISON_ROWS,
   CONDITION_GRADES,
@@ -35,6 +34,14 @@ import { WaitlistForm } from "@/components/WaitlistForm";
 import { CategoryCardArtwork } from "@/components/CategoryCardArtwork";
 import { CustomSelect } from "@/components/CustomSelect";
 
+const RADIUS_PRESETS = [1.5, 2.5, 3.5, 5.0] as const;
+
+const STAGE_CARD_STYLE: React.CSSProperties = {
+  backgroundColor: "var(--bg-card)",
+  borderColor: "var(--border-strong)",
+  boxShadow: "var(--shadow-md)",
+};
+
 function StaticParcelFallback() {
   const [idx, setIdx] = useState(getExperienceState().activeCategoryIndex);
   useEffect(() => subscribeExperience((s) => setIdx(s.activeCategoryIndex)), []);
@@ -42,7 +49,7 @@ function StaticParcelFallback() {
 
   return (
     <div
-      className="lg:hidden only-reduced-motion-poster mx-auto w-full max-w-[280px] rounded-2xl border p-3.5 space-y-2.5"
+      className="lg:hidden mx-auto w-full max-w-[300px] rounded-2xl border p-3.5 space-y-2.5"
       style={{
         backgroundColor: "var(--bg-surface)",
         borderColor: "var(--border-strong)",
@@ -56,7 +63,10 @@ function StaticParcelFallback() {
         >
           Within 5 km · {cat.name}
         </span>
-        <p className="text-[13px] font-medium truncate" style={{ color: "var(--text-primary)" }}>
+        <p
+          className="text-[13px] font-medium truncate"
+          style={{ color: "var(--text-primary)" }}
+        >
           {cat.sampleItem}
         </p>
       </div>
@@ -71,6 +81,7 @@ export function ExperienceStages() {
   const [radiusKm, setRadiusKm] = useState(3.5);
   const [nearbyCategory, setNearbyCategory] = useState("All");
   const [strictUk8, setStrictUk8] = useState(true);
+  const [selectedGradeIdx, setSelectedGradeIdx] = useState(1);
   const [hasWebGL, setHasWebGL] = useState(true);
   const [reducedMotion, setReducedMotion] = useState(false);
 
@@ -112,6 +123,7 @@ export function ExperienceStages() {
   }, []);
 
   const activeCategory = CATEGORY_COLOURWAYS[activeIdx];
+  const selectedGrade = CONDITION_GRADES[selectedGradeIdx] ?? CONDITION_GRADES[1];
   const filteredListings = SAMPLE_LISTINGS.filter(
     (l) =>
       l.distanceKm <= radiusKm &&
@@ -127,12 +139,11 @@ export function ExperienceStages() {
         height={135}
         back={
           <div className="h-full w-full flex items-center justify-center relative">
-            {/* Coral atmospheric wash behind the hero parcel matching palette reference */}
             <div
               className="absolute inset-0 pointer-events-none"
               style={{
                 background:
-                  "radial-gradient(circle at 72% 58%, rgba(255, 72, 50, 0.22), transparent 54%)",
+                  "radial-gradient(circle at 72% 58%, rgba(255, 72, 50, 0.2), transparent 54%)",
               }}
             />
             <p
@@ -145,8 +156,20 @@ export function ExperienceStages() {
           </div>
         }
         front={
-          <div className="h-full container-nearo flex items-center pt-16 pb-6">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end lg:items-center w-full">
+          <div className="pt-16 pb-8 lg:py-0 lg:pt-16 lg:pb-6 lg:h-full container-nearo lg:flex lg:items-center">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-6 items-start lg:items-center w-full">
+              {/* Mobile/Tablet dedicated visual showcase window above hero copy so 3D parcel never covers text */}
+              <div className="lg:hidden w-full pt-2">
+                {hasWebGL && !reducedMotion ? (
+                  <div
+                    className="h-[175px] sm:h-[210px] w-full"
+                    aria-hidden="true"
+                  />
+                ) : (
+                  <StaticParcelFallback />
+                )}
+              </div>
+
               <div className="lg:col-span-6 space-y-3.5 sm:space-y-4 pointer-events-auto relative z-10">
                 <div
                   className="inline-flex items-center gap-2 text-[12px] sm:text-[13px] px-3 py-1 rounded-full border"
@@ -157,8 +180,9 @@ export function ExperienceStages() {
                   }}
                 >
                   <span
-                    className="w-2 h-2 rounded-full"
+                    className="w-2 h-2 rounded-full shrink-0"
                     style={{ backgroundColor: "var(--accent)" }}
+                    aria-hidden="true"
                   />
                   <span>
                     {BRAND.city} hyperlocal pilot · Find It Within 5 KM
@@ -166,11 +190,11 @@ export function ExperienceStages() {
                 </div>
 
                 <h1
-                  className="font-display text-[28px] sm:text-[42px] lg:text-[50px] xl:text-[56px] font-medium leading-[1.06] tracking-[-0.025em]"
+                  className="font-display text-[26px] min-[375px]:text-[30px] sm:text-[42px] lg:text-[48px] xl:text-[54px] font-medium leading-[1.08] tracking-[-0.025em]"
                   style={{ color: "var(--text-primary)" }}
                 >
                   Discover what you need. Sell what you don&apos;t.{" "}
-                  <span style={{ color: "var(--coral)" }}>
+                  <span style={{ color: "var(--accent-ink)" }}>
                     All within your neighbourhood.
                   </span>
                 </h1>
@@ -179,31 +203,27 @@ export function ExperienceStages() {
                   className="text-[14px] sm:text-[16px] leading-[1.55] max-w-xl"
                   style={{ color: "var(--text-secondary)" }}
                 >
-                  Buy, sell, and exchange unwanted, nearly-new or unused products
-                  with neighbours within 5 km. Not a fashion-resale app, not
-                  classifieds spam.
+                  Buy, sell, and exchange unwanted, nearly-new products with
+                  neighbours within 5 km—structured condition grades, exact
+                  variant matching, and safe public handovers.
                 </p>
-
-                {(!hasWebGL || reducedMotion) && <StaticParcelFallback />}
 
                 <WaitlistForm variant="hero" inputId="hero-waitlist-email" />
               </div>
 
-              {/* Right spacer for 3D parcel + bottom-right category switcher card */}
-              <div className="lg:col-span-6 flex flex-col items-end justify-end lg:min-h-[380px] relative z-20">
+              {/* Right spacer for 3D parcel + category switcher card */}
+              <div className="lg:col-span-6 flex flex-col items-stretch sm:items-start lg:items-end justify-end lg:min-h-[380px] relative z-20">
                 <div
-                  className="pointer-events-auto w-full sm:w-[360px] rounded-2xl border p-3.5 sm:p-4 space-y-2.5 backdrop-blur-md shadow-sm"
-                  style={{
-                    backgroundColor: "var(--bg-surface)",
-                    borderColor: "var(--border-strong)",
-                  }}
+                  className="pointer-events-auto w-full sm:w-[380px] rounded-2xl border p-3.5 sm:p-4 space-y-2 backdrop-blur-md"
+                  style={STAGE_CARD_STYLE}
                 >
                   <div className="flex items-center justify-between gap-2 text-[12px]">
                     <span
                       className="font-mono-num font-medium truncate"
                       style={{ color: "var(--accent-ink)" }}
                     >
-                      0{activeIdx + 1} / 0{CATEGORY_COLOURWAYS.length} ·{" "}
+                      {String(activeIdx + 1).padStart(2, "0")} /{" "}
+                      {String(CATEGORY_COLOURWAYS.length).padStart(2, "0")} ·{" "}
                       {activeCategory.name}
                     </span>
                     <div className="flex items-center gap-1.5 shrink-0">
@@ -242,27 +262,32 @@ export function ExperienceStages() {
                     </div>
                   </div>
 
-                  {/* Quick category dots */}
-                  <div className="flex items-center gap-1.5">
+                  {/* Quick category dots with accessible tap targets */}
+                  <div className="flex items-center gap-1" role="group" aria-label="Choose preview category">
                     {CATEGORY_COLOURWAYS.map((cat, idx) => (
                       <button
                         key={cat.id}
                         type="button"
                         onClick={() => setActiveCategory(idx)}
                         aria-label={`Select ${cat.name}`}
-                        className="h-1.5 rounded-full cursor-pointer transition-[width,background-color] duration-150"
-                        style={{
-                          width: idx === activeIdx ? "22px" : "8px",
-                          backgroundColor:
-                            idx === activeIdx ? "var(--accent)" : "var(--steel)",
-                        }}
-                      />
+                        aria-pressed={idx === activeIdx}
+                        className="py-1 px-0.5 cursor-pointer flex items-center"
+                      >
+                        <span
+                          className="block h-1.5 rounded-full transition-[width,background-color] duration-150"
+                          style={{
+                            width: idx === activeIdx ? "22px" : "8px",
+                            backgroundColor:
+                              idx === activeIdx ? "var(--accent)" : "var(--steel)",
+                          }}
+                        />
+                      </button>
                     ))}
                   </div>
 
                   <CategoryCardArtwork
                     type={activeCategory.iconType}
-                    className="hidden sm:block w-full h-16"
+                    className="hidden sm:block w-full h-14"
                   />
 
                   <p
@@ -271,17 +296,17 @@ export function ExperienceStages() {
                   >
                     {activeCategory.sampleItem}
                   </p>
-                  <div className="flex items-center justify-between text-[12px]">
+                  <div className="flex items-center justify-between gap-2 text-[11.5px] sm:text-[12px]">
                     <span
-                      className="font-mono-num"
+                      className="font-mono-num truncate"
                       style={{ color: "var(--text-secondary)" }}
                     >
                       ₹{activeCategory.samplePriceInr.toLocaleString("en-IN")} ·{" "}
                       {activeCategory.sampleCondition} ·{" "}
-                      {activeCategory.typicalDistanceKm} km
+                      {activeCategory.typicalDistanceKm.toFixed(1)} km
                     </span>
                     <span
-                      className="text-[11px] font-mono-num"
+                      className="text-[11px] font-mono-num whitespace-nowrap shrink-0"
                       style={{ color: "var(--accent-ink)" }}
                     >
                       {activeCategory.savingLabel}
@@ -311,23 +336,20 @@ export function ExperienceStages() {
           </div>
         }
         front={
-          <div className="h-full container-nearo flex items-end pb-5 lg:items-center lg:pb-0">
+          <div className="pt-[31svh] sm:pt-[29svh] pb-8 lg:py-0 lg:h-full container-nearo lg:flex lg:items-center">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 w-full items-center">
               <div
-                className="lg:col-span-6 pointer-events-auto rounded-2xl border p-4 sm:p-8 space-y-3 sm:space-y-4 backdrop-blur-md"
-                style={{
-                  backgroundColor: "var(--bg-nav)",
-                  borderColor: "var(--border-strong)",
-                }}
+                className="lg:col-span-6 lg:max-h-[calc(100svh-5.5rem)] lg:overflow-y-auto pointer-events-auto rounded-2xl border p-4 sm:p-7 space-y-3 sm:space-y-4 backdrop-blur-md"
+                style={STAGE_CARD_STYLE}
               >
                 <p
                   className="text-[12px] font-mono-num"
                   style={{ color: "var(--accent-ink)" }}
                 >
-                  01 · The Problem &amp; Vision
+                  01 · Why Nearo exists
                 </p>
                 <h2
-                  className="font-display text-[24px] sm:text-[34px] font-medium leading-[1.15]"
+                  className="font-display text-[22px] sm:text-[32px] font-medium leading-[1.15]"
                   style={{ color: "var(--text-primary)" }}
                 >
                   {BRAND.campaignLine}
@@ -336,13 +358,13 @@ export function ExperienceStages() {
                   className="text-[14px] sm:text-[15px] leading-[1.6]"
                   style={{ color: "var(--text-secondary)" }}
                 >
-                  People buy online, and items often don&apos;t fit or match.
-                  Returns mean pickup scheduling and refund delays. Meanwhile
-                  someone nearby is searching for that exact product—and
-                  nothing connects the two.
+                  Online orders often miss the mark on fit or feel. Return
+                  pickups and refund loops take days—so unworn items stay
+                  tucked away while someone a few streets over is searching for
+                  that exact product.
                 </p>
                 <p
-                  className="text-[13px] font-medium pt-2 border-t"
+                  className="text-[13px] font-medium pt-2.5 border-t"
                   style={{
                     borderColor: "var(--border-hairline)",
                     color: "var(--text-primary)",
@@ -350,7 +372,7 @@ export function ExperienceStages() {
                 >
                   Vision: &ldquo;{BRAND.vision}&rdquo;
                 </p>
-                <div className="grid grid-cols-2 gap-2.5 pt-2">
+                <div className="grid grid-cols-1 min-[420px]:grid-cols-2 gap-2.5 pt-1">
                   {VALUE_PROPOSITIONS.map((vp) => (
                     <div
                       key={vp.role}
@@ -367,7 +389,7 @@ export function ExperienceStages() {
                         {vp.role}
                       </span>
                       <p
-                        className="text-[12px] font-medium mt-0.5"
+                        className="text-[12.5px] font-medium mt-0.5 leading-[1.35]"
                         style={{ color: "var(--text-primary)" }}
                       >
                         {vp.title}
@@ -394,13 +416,13 @@ export function ExperienceStages() {
               className="font-wdth text-[15vw] lg:text-[12vw] font-bold leading-none tracking-[-0.04em] opacity-[0.07] text-center"
               style={{ color: "var(--text-primary)" }}
             >
-              6 PARCELS · 8 CATEGORIES
+              8 CATEGORIES
             </p>
           </div>
         }
         front={
-          <div className="h-full container-nearo flex flex-col justify-between pt-20 pb-5 sm:pt-22 sm:pb-6">
-            <div className="max-w-lg space-y-1.5 pointer-events-auto">
+          <div className="pt-[30svh] sm:pt-[28svh] pb-8 lg:pt-20 lg:pb-6 lg:h-full container-nearo flex flex-col justify-between gap-6">
+            <div className="max-w-lg space-y-2 pointer-events-auto max-lg:rounded-2xl max-lg:border max-lg:border-[var(--border-hairline)] max-lg:bg-[var(--bg-card)] max-lg:p-4 max-lg:backdrop-blur-md">
               <p
                 className="text-[12px] font-mono-num"
                 style={{ color: "var(--accent-ink)" }}
@@ -411,15 +433,15 @@ export function ExperienceStages() {
                 className="font-display text-[22px] sm:text-[30px] font-medium leading-[1.15]"
                 style={{ color: "var(--text-primary)" }}
               >
-                Six colourways covering all eight everyday categories
+                Eight everyday categories, matched nearby
               </h2>
               <p
-                className="text-[12px] sm:text-[13px]"
+                className="text-[13.5px] leading-[1.55]"
                 style={{ color: "var(--text-secondary)" }}
               >
-                Scroll or select any category to spin and swap the centred 3D
-                parcel (Accessories and Sports &amp; Fitness ship as sticker
-                variants).
+                From wrong-size footwear and unworn fashion to electronics,
+                kitchen gear, textbooks, and kids&apos; essentials—select a
+                category to preview real local listings.
               </p>
             </div>
 
@@ -431,14 +453,16 @@ export function ExperienceStages() {
                     key={cat.id}
                     type="button"
                     onClick={() => setActiveCategory(idx)}
-                    className="text-left rounded-xl border p-2.5 sm:p-3 cursor-pointer transition-colors duration-150 backdrop-blur-md space-y-2"
+                    aria-pressed={isSelected}
+                    className="text-left rounded-xl border p-2.5 sm:p-3 cursor-pointer transition-[border-color,background-color,transform] duration-150 hover:-translate-y-0.5 backdrop-blur-md space-y-2"
                     style={{
                       backgroundColor: isSelected
                         ? "var(--bg-surface)"
-                        : "var(--bg-nav)",
+                        : "var(--bg-card)",
                       borderColor: isSelected
                         ? "var(--accent)"
                         : "var(--border-hairline)",
+                      boxShadow: isSelected ? "var(--shadow-sm)" : "none",
                     }}
                   >
                     <div className="flex items-center justify-between gap-2">
@@ -454,14 +478,14 @@ export function ExperienceStages() {
                         className="font-mono-num text-[10px]"
                         style={{ color: "var(--text-muted)" }}
                       >
-                        0{idx + 1}
+                        {String(idx + 1).padStart(2, "0")}
                       </span>
                     </div>
                     <CategoryCardArtwork
                       type={cat.iconType}
                       className="w-full h-12 sm:h-16 lg:h-20"
                     />
-                    <div>
+                    <div className="min-w-0">
                       <p
                         className="text-[12px] sm:text-[13px] font-medium truncate"
                         style={{ color: "var(--text-primary)" }}
@@ -472,7 +496,7 @@ export function ExperienceStages() {
                         className="text-[11px] truncate"
                         style={{ color: "var(--text-muted)" }}
                       >
-                        {cat.stickerExtra ? `+ ${cat.stickerExtra}` : cat.savingLabel}
+                        {cat.stickerExtra ?? cat.savingLabel}
                       </p>
                     </div>
                   </button>
@@ -483,11 +507,11 @@ export function ExperienceStages() {
         }
       />
 
-      {/* 4. FIND IT WITHIN 5 KM RADAR + BENGALURU MAP DIVE (radar, dive, deep) */}
+      {/* 4. FIND IT WITHIN 5 KM RADAR + BENGALURU MAP DIVE */}
       <Stage
         id="nearby"
         beat="map-dive"
-        height={230}
+        height={220}
         back={
           <div className="h-full container-nearo flex items-center">
             <p
@@ -500,23 +524,20 @@ export function ExperienceStages() {
           </div>
         }
         front={
-          <div className="h-full container-nearo flex items-end pb-5 lg:items-center lg:pb-0">
+          <div className="pt-[31svh] sm:pt-[29svh] pb-8 lg:py-0 lg:h-full container-nearo lg:flex lg:items-center">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 w-full items-center">
               <div
-                className="lg:col-span-6 pointer-events-auto rounded-2xl border p-4 sm:p-7 space-y-3 sm:space-y-4 backdrop-blur-md"
-                style={{
-                  backgroundColor: "var(--bg-nav)",
-                  borderColor: "var(--border-strong)",
-                }}
+                className="lg:col-span-6 lg:max-h-[calc(100svh-5.5rem)] lg:overflow-y-auto pointer-events-auto rounded-2xl border p-4 sm:p-6 space-y-3 sm:space-y-3.5 backdrop-blur-md"
+                style={STAGE_CARD_STYLE}
               >
-                <div className="flex flex-wrap items-center justify-between gap-2">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
                   <span
                     className="text-[12px] font-mono-num"
                     style={{ color: "var(--accent-ink)" }}
                   >
                     03 · {BRAND.campaignTitle}
                   </span>
-                  <div className="flex items-center gap-2">
+                  <div className="flex items-center justify-between sm:justify-end gap-2.5">
                     <CustomSelect
                       id="nearby-category-filter"
                       label="Filter by category"
@@ -524,7 +545,7 @@ export function ExperienceStages() {
                       compact
                       value={nearbyCategory}
                       onChange={setNearbyCategory}
-                      className="w-40"
+                      className="w-40 sm:w-44"
                       options={[
                         { value: "All", label: "All categories" },
                         { value: "Footwear", label: "Footwear" },
@@ -535,7 +556,7 @@ export function ExperienceStages() {
                       ]}
                     />
                     <span
-                      className="font-mono-num text-[14px] font-medium inline-flex items-center gap-1"
+                      className="font-mono-num text-[14px] font-medium inline-flex items-center gap-1 shrink-0"
                       style={{ color: "var(--text-primary)" }}
                     >
                       <SlidersHorizontal size={14} strokeWidth={1.5} />
@@ -545,27 +566,74 @@ export function ExperienceStages() {
                 </div>
 
                 <h2
-                  className="font-display text-[22px] sm:text-[30px] font-medium leading-[1.15]"
+                  className="font-display text-[22px] sm:text-[28px] font-medium leading-[1.15]"
                   style={{ color: "var(--text-primary)" }}
                 >
                   Your neighbourhood, not a distant warehouse
                 </h2>
+                <p
+                  className="text-[13px] leading-[1.5]"
+                  style={{ color: "var(--text-secondary)" }}
+                >
+                  Browse verified items within walking or short-ride distance—filter
+                  by radius or category.
+                </p>
 
-                <label htmlFor="stage-radius-slider" className="sr-only">
-                  Filter Bengaluru listings within kilometres
-                </label>
-                <input
-                  id="stage-radius-slider"
-                  type="range"
-                  min={1.5}
-                  max={5}
-                  step={0.5}
-                  value={radiusKm}
-                  onChange={(e) => setRadiusKm(parseFloat(e.target.value))}
-                  className="nearo-range"
-                />
+                <div className="space-y-2">
+                  <label htmlFor="stage-radius-slider" className="sr-only">
+                    Filter Bengaluru listings within kilometres
+                  </label>
+                  <div className="min-h-[32px] flex items-center">
+                    <input
+                      id="stage-radius-slider"
+                      type="range"
+                      min={1.5}
+                      max={5}
+                      step={0.5}
+                      value={radiusKm}
+                      onChange={(e) => setRadiusKm(parseFloat(e.target.value))}
+                      aria-valuetext={`Within ${radiusKm.toFixed(1)} kilometres`}
+                      className="nearo-range"
+                    />
+                  </div>
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <div className="flex items-center gap-1.5">
+                      {RADIUS_PRESETS.map((preset) => {
+                        const active = Math.abs(radiusKm - preset) < 0.01;
+                        return (
+                          <button
+                            key={preset}
+                            type="button"
+                            onClick={() => setRadiusKm(preset)}
+                            className="min-h-[32px] px-2.5 rounded-md border text-[11px] font-mono-num cursor-pointer transition-colors duration-150"
+                            style={{
+                              backgroundColor: active
+                                ? "var(--accent-soft)"
+                                : "var(--bg-surface)",
+                              borderColor: active
+                                ? "var(--accent)"
+                                : "var(--border-hairline)",
+                              color: active
+                                ? "var(--accent-ink)"
+                                : "var(--text-secondary)",
+                            }}
+                          >
+                            {preset.toFixed(1)} km
+                          </button>
+                        );
+                      })}
+                    </div>
+                    <span
+                      className="text-[11px] font-mono-num"
+                      style={{ color: "var(--text-muted)" }}
+                    >
+                      {filteredListings.length} of {SAMPLE_LISTINGS.length}{" "}
+                      nearby
+                    </span>
+                  </div>
+                </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 max-h-[220px] overflow-y-auto pr-1">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                   {filteredListings.length === 0 ? (
                     <p
                       className="sm:col-span-2 text-[12px] py-3 px-3 rounded-xl border"
@@ -576,13 +644,13 @@ export function ExperienceStages() {
                       }}
                     >
                       No sample items in {nearbyCategory} within{" "}
-                      {radiusKm.toFixed(1)} km — drag the slider toward 5.0 km.
+                      {radiusKm.toFixed(1)} km — select 5.0 km or switch category.
                     </p>
                   ) : (
                     filteredListings.map((item) => (
                       <div
                         key={item.id}
-                        className="rounded-xl border p-3 flex items-center justify-between gap-2"
+                        className="rounded-xl border p-3 flex items-center justify-between gap-2.5"
                         style={{
                           backgroundColor: "var(--bg-surface)",
                           borderColor: "var(--border-hairline)",
@@ -590,7 +658,7 @@ export function ExperienceStages() {
                       >
                         <div className="min-w-0">
                           <p
-                            className="text-[12px] font-medium truncate"
+                            className="text-[12.5px] font-medium truncate"
                             style={{ color: "var(--text-primary)" }}
                           >
                             {item.title}
@@ -599,7 +667,8 @@ export function ExperienceStages() {
                             className="text-[11px] truncate"
                             style={{ color: "var(--text-muted)" }}
                           >
-                            {item.neighbourhood} · {item.condition}
+                            ₹{item.priceInr.toLocaleString("en-IN")} ·{" "}
+                            {item.neighbourhood}
                           </p>
                         </div>
                         <span
@@ -622,7 +691,7 @@ export function ExperienceStages() {
         }
       />
 
-      {/* 5. READ THE LISTING: CONDITION GRADES + TRUST & SAFETY (read) */}
+      {/* 5. READ THE LISTING: CONDITION GRADES + TRUST & SAFETY */}
       <Stage
         id="safety"
         beat="read"
@@ -639,45 +708,76 @@ export function ExperienceStages() {
           </div>
         }
         front={
-          <div className="h-full container-nearo flex items-end pb-5 lg:items-center lg:pb-0">
+          <div className="pt-[31svh] sm:pt-[29svh] pb-8 lg:py-0 lg:h-full container-nearo lg:flex lg:items-center">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 w-full items-center">
               <div
-                className="lg:col-span-6 pointer-events-auto rounded-2xl border p-4 sm:p-7 space-y-3 sm:space-y-4 backdrop-blur-md"
-                style={{
-                  backgroundColor: "var(--bg-nav)",
-                  borderColor: "var(--border-strong)",
-                }}
+                className="lg:col-span-6 lg:max-h-[calc(100svh-5.5rem)] lg:overflow-y-auto pointer-events-auto rounded-2xl border p-4 sm:p-6 space-y-3 backdrop-blur-md"
+                style={STAGE_CARD_STYLE}
               >
-                <div className="flex items-center gap-2 text-[12px] font-mono-num" style={{ color: "var(--accent-ink)" }}>
+                <div
+                  className="flex items-center gap-2 text-[12px] font-mono-num"
+                  style={{ color: "var(--accent-ink)" }}
+                >
                   <ShieldCheck size={15} strokeWidth={1.5} />
-                  <span>04 · Condition grades &amp; Trust &amp; Safety</span>
+                  <span>04 · Trust, safety &amp; condition grades</span>
                 </div>
 
                 <h2
-                  className="font-display text-[22px] sm:text-[30px] font-medium leading-[1.15]"
+                  className="font-display text-[22px] sm:text-[28px] font-medium leading-[1.15]"
                   style={{ color: "var(--text-primary)" }}
                 >
-                  Every parcel turns to reveal its structured listing sheet
+                  Structured condition grades and safe public handovers
                 </h2>
+                <p
+                  className="text-[13px] leading-[1.5]"
+                  style={{ color: "var(--text-secondary)" }}
+                >
+                  Every listing declares an honest condition grade upfront, keeps
+                  your home address private, and locks reservations for one buyer
+                  at a time.
+                </p>
 
-                {/* 5 Mandatory condition grades */}
-                <div className="flex flex-wrap gap-1.5">
-                  {CONDITION_GRADES.map((g) => (
-                    <span
-                      key={g.grade}
-                      className="text-[11px] font-mono-num px-2.5 py-1 rounded-md border"
-                      style={{
-                        backgroundColor: "var(--bg-surface)",
-                        borderColor: "var(--border-hairline)",
-                        color: "var(--text-primary)",
-                      }}
-                    >
-                      {g.grade}
-                    </span>
-                  ))}
+                {/* 5 Mandatory condition grades with interactive definition */}
+                <div className="space-y-2">
+                  <div className="flex flex-wrap gap-1.5" role="group" aria-label="Condition grade definitions">
+                    {CONDITION_GRADES.map((g, idx) => {
+                      const active = idx === selectedGradeIdx;
+                      return (
+                        <button
+                          key={g.grade}
+                          type="button"
+                          onClick={() => setSelectedGradeIdx(idx)}
+                          aria-pressed={active}
+                          className="text-[11px] font-mono-num px-2.5 py-1.5 rounded-md border cursor-pointer transition-colors duration-150"
+                          style={{
+                            backgroundColor: active
+                              ? "var(--accent-soft)"
+                              : "var(--bg-surface)",
+                            borderColor: active
+                              ? "var(--accent)"
+                              : "var(--border-hairline)",
+                            color: active
+                              ? "var(--accent-ink)"
+                              : "var(--text-primary)",
+                          }}
+                        >
+                          {g.grade}
+                        </button>
+                      );
+                    })}
+                  </div>
+                  <p
+                    className="text-[12px] leading-[1.45]"
+                    style={{ color: "var(--text-secondary)" }}
+                  >
+                    <strong style={{ color: "var(--text-primary)" }}>
+                      {selectedGrade.grade}:
+                    </strong>{" "}
+                    {selectedGrade.summary}
+                  </p>
                 </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                   {TRUST_SAFEGUARDS.slice(0, 4).map((s) => (
                     <div
                       key={s.title}
@@ -703,8 +803,27 @@ export function ExperienceStages() {
                   ))}
                 </div>
 
+                {/* Remaining 3 safeguards shown cleanly so nothing is omitted */}
+                <div className="flex flex-wrap gap-x-4 gap-y-1.5 pt-0.5 text-[11.5px]">
+                  {TRUST_SAFEGUARDS.slice(4).map((s) => (
+                    <span
+                      key={s.title}
+                      className="inline-flex items-center gap-1.5"
+                      style={{ color: "var(--text-secondary)" }}
+                    >
+                      <CheckCircle2
+                        size={13}
+                        strokeWidth={1.75}
+                        className="shrink-0"
+                        style={{ color: "var(--accent-ink)" }}
+                      />
+                      {s.title}
+                    </span>
+                  ))}
+                </div>
+
                 <div
-                  className="rounded-xl border p-3 flex items-start gap-2.5 text-[11px]"
+                  className="rounded-xl border p-3 flex items-start gap-2.5 text-[11.5px]"
                   style={{
                     backgroundColor: "var(--bg-surface)",
                     borderColor: "var(--negative)",
@@ -731,11 +850,11 @@ export function ExperienceStages() {
         }
       />
 
-      {/* 6. SMART MATCH + NEED-IT BOARD (spot, burst, pop, match) */}
+      {/* 6. SMART MATCH + NEED IT BOARD */}
       <Stage
         id="smart-match"
         beat="smart-match"
-        height={230}
+        height={220}
         back={
           <div className="h-full container-nearo flex items-center justify-center">
             <p
@@ -748,42 +867,39 @@ export function ExperienceStages() {
           </div>
         }
         front={
-          <div className="h-full container-nearo flex items-end pb-5 lg:items-center lg:pb-0">
+          <div className="pt-[31svh] sm:pt-[29svh] pb-8 lg:py-0 lg:h-full container-nearo lg:flex lg:items-center">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 w-full items-center">
               <div className="hidden lg:block lg:col-span-5" />
               <div
-                className="lg:col-span-7 pointer-events-auto rounded-2xl border p-4 sm:p-7 space-y-3 sm:space-y-4 backdrop-blur-md"
-                style={{
-                  backgroundColor: "var(--bg-nav)",
-                  borderColor: "var(--border-strong)",
-                }}
+                className="lg:col-span-7 lg:max-h-[calc(100svh-5.5rem)] lg:overflow-y-auto pointer-events-auto rounded-2xl border p-4 sm:p-6 space-y-3 sm:space-y-3.5 backdrop-blur-md"
+                style={STAGE_CARD_STYLE}
               >
-                <div className="flex flex-wrap items-center justify-between gap-2">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                   <span
                     className="text-[12px] font-mono-num"
                     style={{ color: "var(--accent-ink)" }}
                   >
-                    05 · Smart Match &amp; Need-It board
+                    05 · Smart Match &amp; Need It board
                   </span>
-                  <div className="flex items-center gap-2">
+                  <div className="flex flex-wrap items-center gap-2">
                     <button
                       type="button"
                       onClick={() => setActiveCategory(activeIdx === 1 ? 2 : 1)}
-                      className="text-[11px] font-mono-num px-2.5 py-1 rounded-md border cursor-pointer"
+                      className="text-[11px] font-mono-num px-2.5 py-1.5 rounded-md border cursor-pointer transition-colors hover:opacity-85"
                       style={{
                         backgroundColor: "var(--bg-surface)",
                         borderColor: "var(--steel)",
                         color: "var(--text-primary)",
                       }}
                     >
-                      Parcel: {activeIdx === 2 ? "iPhone 15" : "Sneakers UK 8"}
+                      Example: {activeIdx === 2 ? "iPhone 15" : "Sneakers UK 8"}
                     </button>
                     <button
                       type="button"
                       role="switch"
                       aria-checked={strictUk8}
                       onClick={() => setStrictUk8((v) => !v)}
-                      className="text-[12px] px-2.5 py-1 rounded-md border cursor-pointer"
+                      className="text-[12px] px-2.5 py-1.5 rounded-md border cursor-pointer transition-colors"
                       style={{
                         backgroundColor: strictUk8
                           ? "var(--accent-soft)"
@@ -796,7 +912,7 @@ export function ExperienceStages() {
                           : "var(--text-secondary)",
                       }}
                     >
-                      UK 8 strict lock: {strictUk8 ? "ON" : "OFF"}
+                      Strict variant lock: {strictUk8 ? "ON" : "OFF"}
                     </button>
                   </div>
                 </div>
@@ -807,6 +923,14 @@ export function ExperienceStages() {
                 >
                   A UK 7 shoe is never an &ldquo;exact match&rdquo; for UK 8
                 </h2>
+                <p
+                  className="text-[13px] leading-[1.5]"
+                  style={{ color: "var(--text-secondary)" }}
+                >
+                  Hard filters lock category, model, size, budget, and 5 km
+                  distance before ranking nearby buyers—or let buyers post what
+                  they want on the Need It board.
+                </p>
 
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
                   {activeCategory.matchNotes.map((m) => (
@@ -818,7 +942,7 @@ export function ExperienceStages() {
                         borderColor:
                           m.type === "Exact"
                             ? "var(--accent)"
-                            : "var(--amber)",
+                            : "var(--border-strong)",
                       }}
                     >
                       <span
@@ -827,13 +951,13 @@ export function ExperienceStages() {
                           color:
                             m.type === "Exact"
                               ? "var(--accent-ink)"
-                              : "var(--amber)",
+                              : "var(--text-secondary)",
                         }}
                       >
                         {m.distanceKm.toFixed(1)} km · {m.type}
                       </span>
                       <p
-                        className="text-[12px]"
+                        className="text-[12px] leading-[1.45]"
                         style={{ color: "var(--text-primary)" }}
                       >
                         {m.text}
@@ -842,13 +966,44 @@ export function ExperienceStages() {
                   ))}
                 </div>
 
-                {!strictUk8 && (
+                {strictUk8 ? (
                   <p
-                    className="text-[12px]"
-                    style={{ color: "var(--negative)" }}
+                    className="text-[12px] px-3 py-2 rounded-lg border flex items-center gap-2"
+                    style={{
+                      backgroundColor: "var(--bg-surface)",
+                      borderColor: "var(--border-hairline)",
+                      color: "var(--text-secondary)",
+                    }}
                   >
-                    Excluded example: UK 7 request at 1.8 km is automatically
-                    filtered out when strict variant lock is active.
+                    <Check
+                      size={14}
+                      strokeWidth={1.75}
+                      className="shrink-0"
+                      style={{ color: "var(--positive)" }}
+                    />
+                    <span>
+                      Excluded automatically: UK 7 buyer at 1.8 km is filtered
+                      out before ranking.
+                    </span>
+                  </p>
+                ) : (
+                  <p
+                    className="text-[12px] px-3 py-2 rounded-lg border flex items-center gap-2"
+                    style={{
+                      backgroundColor: "var(--bg-surface)",
+                      borderColor: "var(--negative)",
+                      color: "var(--negative)",
+                    }}
+                  >
+                    <AlertTriangle
+                      size={14}
+                      strokeWidth={1.75}
+                      className="shrink-0"
+                    />
+                    <span>
+                      Without strict lock: UK 7 mismatch at 1.8 km would mix
+                      into your buyer feed.
+                    </span>
                   </p>
                 )}
 
@@ -858,15 +1013,16 @@ export function ExperienceStages() {
                   className="w-full text-left rounded-xl border p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 cursor-pointer transition-colors duration-150"
                   style={{
                     backgroundColor: "var(--bg-surface)",
-                    borderColor: activeIdx === 2 ? "var(--accent)" : "var(--amber)",
+                    borderColor:
+                      activeIdx === 2 ? "var(--accent)" : "var(--border-strong)",
                   }}
                 >
-                  <div>
+                  <div className="space-y-0.5">
                     <span
-                      className="text-[11px] font-mono-num"
-                      style={{ color: "var(--amber)" }}
+                      className="text-[11px] font-mono-num block"
+                      style={{ color: "var(--accent-ink)" }}
                     >
-                      Need-It buyer post (tap to preview parcel)
+                      Need It buyer request · Tap to switch preview
                     </span>
                     <p
                       className="text-[13px] font-medium"
@@ -880,7 +1036,7 @@ export function ExperienceStages() {
                     className="text-[11px] font-mono-num shrink-0"
                     style={{ color: "var(--text-muted)" }}
                   >
-                    Instant seller ping
+                    Instant seller ping →
                   </span>
                 </button>
               </div>
@@ -889,7 +1045,7 @@ export function ExperienceStages() {
         }
       />
 
-      {/* 7. COMPARISON VS GENERIC CLASSIFIEDS (orbit, hold) */}
+      {/* 7. COMPARISON VS GENERIC CLASSIFIEDS */}
       <Stage
         id="compare"
         beat="compare"
@@ -906,15 +1062,12 @@ export function ExperienceStages() {
           </div>
         }
         front={
-          <div className="h-full container-nearo flex items-end pb-5 lg:items-center lg:pb-0">
+          <div className="pt-[31svh] sm:pt-[29svh] pb-8 lg:py-0 lg:h-full container-nearo lg:flex lg:items-center">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 w-full items-center">
               <div className="hidden lg:block lg:col-span-5" />
               <div
-                className="lg:col-span-7 pointer-events-auto rounded-2xl border p-4 sm:p-7 space-y-3 sm:space-y-4 backdrop-blur-md"
-                style={{
-                  backgroundColor: "var(--bg-nav)",
-                  borderColor: "var(--border-strong)",
-                }}
+                className="lg:col-span-7 lg:max-h-[calc(100svh-5.5rem)] lg:overflow-y-auto pointer-events-auto rounded-2xl border p-4 sm:p-6 space-y-3 sm:space-y-4 backdrop-blur-md"
+                style={STAGE_CARD_STYLE}
               >
                 <p
                   className="text-[12px] font-mono-num"
@@ -923,7 +1076,7 @@ export function ExperienceStages() {
                   06 · Why not generic classifieds
                 </p>
                 <h2
-                  className="font-display text-[22px] sm:text-[30px] font-medium leading-[1.15]"
+                  className="font-display text-[22px] sm:text-[28px] font-medium leading-[1.15]"
                   style={{ color: "var(--text-primary)" }}
                 >
                   Structured matching vs. bulletin-board noise
@@ -946,18 +1099,26 @@ export function ExperienceStages() {
                         {row.feature}
                       </p>
                       <p
-                        className="text-[11px] flex items-center gap-1.5"
+                        className="text-[11.5px] leading-[1.4] flex items-start gap-1.5"
                         style={{ color: "var(--text-muted)" }}
                       >
-                        <Minus size={12} strokeWidth={1.5} />
-                        {row.classifieds}
+                        <Minus
+                          size={13}
+                          strokeWidth={1.5}
+                          className="shrink-0 mt-0.5"
+                        />
+                        <span>{row.classifieds}</span>
                       </p>
                       <p
-                        className="text-[11px] flex items-center gap-1.5"
+                        className="text-[11.5px] leading-[1.4] flex items-start gap-1.5"
                         style={{ color: "var(--accent-ink)" }}
                       >
-                        <Check size={12} strokeWidth={1.75} />
-                        {row.nearo}
+                        <Check
+                          size={13}
+                          strokeWidth={1.75}
+                          className="shrink-0 mt-0.5"
+                        />
+                        <span>{row.nearo}</span>
                       </p>
                     </div>
                   ))}
@@ -968,11 +1129,11 @@ export function ExperienceStages() {
         }
       />
 
-      {/* 8. RESERVE & PHONE HANDOVER (reserve, phone, handover) */}
+      {/* 8. RESERVE & PHONE HANDOVER */}
       <Stage
         id="handover"
         beat="handover"
-        height={230}
+        height={220}
         back={
           <div className="h-full container-nearo flex items-end justify-end pb-12">
             <p
@@ -985,16 +1146,13 @@ export function ExperienceStages() {
           </div>
         }
         front={
-          <div className="h-full container-nearo flex items-end pb-5 lg:items-center lg:pb-0">
+          <div className="pt-[31svh] sm:pt-[29svh] pb-10 lg:py-0 lg:h-full container-nearo lg:flex lg:items-center">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 w-full items-center">
               <div
-                className="lg:col-span-5 lg:max-w-[440px] pointer-events-auto rounded-2xl border p-4 sm:p-6 space-y-3 backdrop-blur-md"
-                style={{
-                  backgroundColor: "var(--bg-nav)",
-                  borderColor: "var(--border-strong)",
-                }}
+                className="lg:col-span-5 lg:max-w-[440px] lg:max-h-[calc(100svh-5.5rem)] lg:overflow-y-auto pointer-events-auto rounded-2xl border p-4 sm:p-6 space-y-3 backdrop-blur-md"
+                style={STAGE_CARD_STYLE}
               >
-                <div className="flex items-center justify-between text-[12px] font-mono-num">
+                <div className="flex flex-wrap items-center justify-between gap-2 text-[12px] font-mono-num">
                   <span style={{ color: "var(--accent-ink)" }}>
                     07 · Quick Handover
                   </span>
@@ -1008,7 +1166,7 @@ export function ExperienceStages() {
                 </div>
 
                 <h2
-                  className="font-display text-[22px] sm:text-[30px] font-medium leading-[1.15]"
+                  className="font-display text-[22px] sm:text-[28px] font-medium leading-[1.15]"
                   style={{ color: "var(--text-primary)" }}
                 >
                   Held for one buyer. Inspected before you pay.
@@ -1047,7 +1205,7 @@ export function ExperienceStages() {
                         {step.title}
                       </p>
                       <p
-                        className="text-[12px] mt-0.5"
+                        className="text-[12px] mt-0.5 leading-[1.45]"
                         style={{ color: "var(--text-secondary)" }}
                       >
                         {step.detail}
@@ -1057,19 +1215,25 @@ export function ExperienceStages() {
                 </div>
 
                 <div
-                  className="pt-2 flex items-center justify-between text-[12px]"
+                  className="pt-2 flex flex-wrap items-center justify-between gap-2 text-[12px]"
                   style={{ color: "var(--text-muted)" }}
                 >
                   <span className="inline-flex items-center gap-1.5">
-                    <MapPin size={13} strokeWidth={1.5} style={{ color: "var(--accent-ink)" }} />
-                    {activeCategory.pickupSpot}
+                    <MapPin
+                      size={13}
+                      strokeWidth={1.5}
+                      className="shrink-0"
+                      style={{ color: "var(--accent-ink)" }}
+                    />
+                    Sample meetup: {activeCategory.pickupSpot}
                   </span>
                   <a
                     href="#waitlist"
-                    className="font-medium underline underline-offset-4"
+                    className="inline-flex items-center gap-1 min-h-[36px] font-medium underline underline-offset-4"
                     style={{ color: "var(--accent-ink)" }}
                   >
                     Join Bengaluru waitlist
+                    <ArrowRight size={13} strokeWidth={1.75} />
                   </a>
                 </div>
               </div>

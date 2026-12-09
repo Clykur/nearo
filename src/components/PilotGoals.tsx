@@ -9,7 +9,7 @@ import { Reveal } from "./Reveal";
 function AnimatedCounter({ target }: { target: number }) {
   const prefersReduced = useReducedMotion();
   const ref = useRef<HTMLSpanElement | null>(null);
-  const inView = useInView(ref, { once: true, margin: "-40px" });
+  const inView = useInView(ref, { once: true, amount: "some" });
   const [value, setValue] = useState<number>(prefersReduced ? target : 0);
 
   useEffect(() => {
@@ -59,8 +59,8 @@ export function PilotGoals() {
         <Reveal>
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
             <div className="max-w-2xl space-y-3">
-              <p className="text-[13px] font-medium" style={{ color: "var(--amber)" }}>
-                90-day pilot goals
+              <p className="text-[12px] font-mono-num" style={{ color: "var(--accent-ink)" }}>
+                09 · 90-day pilot goals
               </p>
               <h2
                 id="pilot-goals-heading"
@@ -78,48 +78,52 @@ export function PilotGoals() {
                 color: "var(--text-muted)",
               }}
             >
-              Launch pilot targets — not past metrics
+              Launch pilot targets · {BRAND.city}
             </p>
           </div>
         </Reveal>
 
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4">
-          {PILOT_GOALS.map((goal, idx) => (
-            <Reveal
-              key={goal.label}
-              delay={idx * 0.04}
-              className={idx === PILOT_GOALS.length - 1 ? "col-span-2 sm:col-span-1" : ""}
-            >
-              <div
-                className="h-full rounded-xl border p-5 flex flex-col justify-between gap-3"
-                style={{
-                  backgroundColor: "var(--bg-surface)",
-                  borderColor: "var(--border-hairline)",
-                }}
-              >
-                <div className="space-y-1">
-                  <div
-                    className="text-[32px] font-medium leading-none tracking-[-0.02em]"
-                    style={{ color: "var(--text-primary)" }}
-                  >
-                    <AnimatedCounter target={goal.target} />
-                  </div>
-                  <h3
-                    className="text-[14px] font-medium pt-2"
-                    style={{ color: "var(--accent-ink)" }}
-                  >
-                    {goal.label}
-                  </h3>
-                </div>
-                <p
-                  className="text-[12px] leading-[1.5]"
-                  style={{ color: "var(--text-secondary)" }}
+        <div className="grid grid-cols-1 min-[420px]:grid-cols-2 sm:grid-cols-6 lg:grid-cols-5 gap-3 sm:gap-4">
+          {PILOT_GOALS.map((goal, idx) => {
+            const spanClass =
+              idx < 3
+                ? "sm:col-span-2 lg:col-span-1"
+                : idx === 3
+                ? "sm:col-span-3 lg:col-span-1"
+                : "min-[420px]:col-span-2 sm:col-span-3 lg:col-span-1";
+            return (
+              <Reveal key={goal.label} delay={idx * 0.04} className={`${spanClass} h-full`}>
+                <div
+                  className="h-full rounded-xl border p-5 flex flex-col justify-between gap-3 transition-colors duration-150 hover:border-[var(--border-strong)]"
+                  style={{
+                    backgroundColor: "var(--bg-surface)",
+                    borderColor: "var(--border-hairline)",
+                  }}
                 >
-                  {goal.note}
-                </p>
-              </div>
-            </Reveal>
-          ))}
+                  <div className="space-y-1">
+                    <div
+                      className="text-[32px] font-medium leading-none tracking-[-0.02em]"
+                      style={{ color: "var(--text-primary)" }}
+                    >
+                      <AnimatedCounter target={goal.target} />
+                    </div>
+                    <h3
+                      className="text-[14px] font-medium pt-2"
+                      style={{ color: "var(--accent-ink)" }}
+                    >
+                      {goal.label}
+                    </h3>
+                  </div>
+                  <p
+                    className="text-[12.5px] leading-[1.5]"
+                    style={{ color: "var(--text-secondary)" }}
+                  >
+                    {goal.note}
+                  </p>
+                </div>
+              </Reveal>
+            );
+          })}
         </div>
       </div>
     </section>

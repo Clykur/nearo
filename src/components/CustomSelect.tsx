@@ -42,6 +42,7 @@ export function CustomSelect({
     )
   );
   const containerRef = useRef<HTMLDivElement>(null);
+  const listboxRef = useRef<HTMLUListElement>(null);
 
   const selectedOption =
     options.find((o) => o.value === value) ?? options[0];
@@ -50,6 +51,12 @@ export function CustomSelect({
     const idx = options.findIndex((o) => o.value === value);
     if (idx >= 0) setActiveIndex(idx);
   }, [value, options]);
+
+  useEffect(() => {
+    if (!open || !listboxRef.current) return;
+    const item = listboxRef.current.children[activeIndex] as HTMLElement | undefined;
+    item?.scrollIntoView({ block: "nearest" });
+  }, [open, activeIndex]);
 
   useEffect(() => {
     if (!open) return;
@@ -94,8 +101,8 @@ export function CustomSelect({
       } else {
         setOpen(true);
       }
-    } else if (e.key === "Escape" && open) {
-      e.preventDefault();
+    } else if ((e.key === "Escape" || e.key === "Tab") && open) {
+      if (e.key === "Escape") e.preventDefault();
       setOpen(false);
     }
   }
@@ -163,6 +170,7 @@ export function CustomSelect({
 
       {open && (
         <ul
+          ref={listboxRef}
           id={listboxId}
           role="listbox"
           aria-label={label}

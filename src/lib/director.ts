@@ -23,12 +23,12 @@ interface BeatPoseMap {
 
 const POSE_SETS: Record<PoseMode, BeatPoseMap> = {
   desktop: {
-    // Card left + switcher bottom-right -> parcel in upper-right open space
-    hero: { x: 0.23, y: 0.08, s: 0.72, rx: 0.26, ry: -0.44, rz: -0.04 },
+    // Card left + switcher bottom-right -> parcel cleanly in upper-right open space above switcher
+    hero: { x: 0.24, y: 0.17, s: 0.58, rx: 0.26, ry: -0.44, rz: -0.04 },
     // Card left -> parcel glides across to right half
-    story: { x: 0.25, y: 0.02, s: 0.76, rx: 0.22, ry: 0.48, rz: 0.05 },
+    story: { x: 0.25, y: 0.02, s: 0.72, rx: 0.22, ry: 0.48, rz: 0.05 },
     // Multi-category recommerce -> parcel DEAD CENTER above 6 cards
-    range: { x: 0.0, y: 0.01, s: 0.68, rx: 0.24, ry: Math.PI * 1.95, rz: -0.04 },
+    range: { x: 0.0, y: 0.04, s: 0.62, rx: 0.24, ry: Math.PI * 1.95, rz: -0.04 },
     // Card left -> parcel sweeps right and dives into Bengaluru map
     radar: { x: 0.25, y: 0.02, s: 0.70, rx: 0.30, ry: 0.42, rz: 0.05 },
     dive: { x: 0.26, y: -0.02, s: 0.56, rx: 0.46, ry: 0.90, rz: 0.09 },
@@ -44,30 +44,30 @@ const POSE_SETS: Record<PoseMode, BeatPoseMap> = {
     handover: { x: 0.10, y: -0.02, s: 0.54, rx: 0.14, ry: Math.PI * 2 + 0.12, rz: 0 },
   },
   mobile: {
-    hero: { x: 0.0, y: 0.14, s: 0.54, rx: 0.24, ry: -0.42, rz: -0.03 },
-    story: { x: 0.0, y: 0.24, s: 0.45, rx: 0.20, ry: 0.45, rz: 0.04 },
-    range: { x: 0.0, y: 0.12, s: 0.46, rx: 0.22, ry: Math.PI * 1.9, rz: -0.03 },
-    radar: { x: 0.0, y: 0.24, s: 0.44, rx: 0.28, ry: 0.38, rz: 0.04 },
-    dive: { x: 0.0, y: 0.24, s: 0.38, rx: 0.42, ry: 0.82, rz: 0.06 },
-    read: { x: 0.0, y: 0.25, s: 0.48, rx: 0.05, ry: Math.PI - 0.12, rz: 0.01 },
-    spot: { x: 0.0, y: 0.24, s: 0.45, rx: 0.16, ry: Math.PI * 2 - 0.28, rz: -0.03 },
-    burst: { x: 0.0, y: 0.24, s: 0.44, rx: 0.18, ry: Math.PI * 2 + 0.32, rz: -0.03 },
-    orbit: { x: 0.0, y: 0.24, s: 0.42, rx: 0.18, ry: Math.PI * 2 + 1.15, rz: 0.03 },
-    phone: { x: -0.14, y: 0.24, s: 0.40, rx: 0.12, ry: Math.PI * 2 + 0.34, rz: -0.02 },
-    handover: { x: -0.12, y: 0.24, s: 0.42, rx: 0.14, ry: Math.PI * 2 + 0.16, rz: 0 },
+    hero: { x: 0.0, y: 0.23, s: 0.44, rx: 0.24, ry: -0.42, rz: -0.03 },
+    story: { x: 0.0, y: 0.25, s: 0.40, rx: 0.20, ry: 0.45, rz: 0.04 },
+    range: { x: 0.0, y: 0.24, s: 0.42, rx: 0.22, ry: Math.PI * 1.9, rz: -0.03 },
+    radar: { x: 0.0, y: 0.25, s: 0.40, rx: 0.28, ry: 0.38, rz: 0.04 },
+    dive: { x: 0.0, y: 0.25, s: 0.35, rx: 0.42, ry: 0.82, rz: 0.06 },
+    read: { x: 0.0, y: 0.25, s: 0.42, rx: 0.05, ry: Math.PI - 0.12, rz: 0.01 },
+    spot: { x: 0.0, y: 0.25, s: 0.40, rx: 0.16, ry: Math.PI * 2 - 0.28, rz: -0.03 },
+    burst: { x: 0.0, y: 0.25, s: 0.39, rx: 0.18, ry: Math.PI * 2 + 0.32, rz: -0.03 },
+    orbit: { x: 0.0, y: 0.25, s: 0.38, rx: 0.18, ry: Math.PI * 2 + 1.15, rz: 0.03 },
+    phone: { x: -0.14, y: 0.25, s: 0.36, rx: 0.12, ry: Math.PI * 2 + 0.34, rz: -0.02 },
+    handover: { x: -0.12, y: 0.25, s: 0.38, rx: 0.14, ry: Math.PI * 2 + 0.16, rz: 0 },
   },
   shortMobile: {
-    hero: { x: 0.0, y: 0.18, s: 0.44, rx: 0.24, ry: -0.40, rz: -0.02 },
-    story: { x: 0.0, y: 0.26, s: 0.38, rx: 0.18, ry: 0.40, rz: 0.03 },
-    range: { x: 0.0, y: 0.16, s: 0.40, rx: 0.20, ry: Math.PI * 1.9, rz: -0.02 },
-    radar: { x: 0.0, y: 0.26, s: 0.36, rx: 0.26, ry: 0.35, rz: 0.03 },
-    dive: { x: 0.0, y: 0.26, s: 0.32, rx: 0.40, ry: 0.80, rz: 0.05 },
-    read: { x: 0.0, y: 0.26, s: 0.42, rx: 0.04, ry: Math.PI - 0.10, rz: 0.01 },
-    spot: { x: 0.0, y: 0.26, s: 0.38, rx: 0.14, ry: Math.PI * 2 - 0.25, rz: -0.02 },
-    burst: { x: 0.0, y: 0.26, s: 0.36, rx: 0.16, ry: Math.PI * 2 + 0.30, rz: -0.02 },
-    orbit: { x: 0.0, y: 0.26, s: 0.36, rx: 0.16, ry: Math.PI * 2 + 1.10, rz: 0.02 },
-    phone: { x: -0.12, y: 0.26, s: 0.34, rx: 0.10, ry: Math.PI * 2 + 0.30, rz: -0.02 },
-    handover: { x: -0.10, y: 0.26, s: 0.35, rx: 0.12, ry: Math.PI * 2 + 0.14, rz: 0 },
+    hero: { x: 0.0, y: 0.24, s: 0.38, rx: 0.24, ry: -0.40, rz: -0.02 },
+    story: { x: 0.0, y: 0.26, s: 0.35, rx: 0.18, ry: 0.40, rz: 0.03 },
+    range: { x: 0.0, y: 0.24, s: 0.36, rx: 0.20, ry: Math.PI * 1.9, rz: -0.02 },
+    radar: { x: 0.0, y: 0.26, s: 0.34, rx: 0.26, ry: 0.35, rz: 0.03 },
+    dive: { x: 0.0, y: 0.26, s: 0.30, rx: 0.40, ry: 0.80, rz: 0.05 },
+    read: { x: 0.0, y: 0.26, s: 0.38, rx: 0.04, ry: Math.PI - 0.10, rz: 0.01 },
+    spot: { x: 0.0, y: 0.26, s: 0.35, rx: 0.14, ry: Math.PI * 2 - 0.25, rz: -0.02 },
+    burst: { x: 0.0, y: 0.26, s: 0.34, rx: 0.16, ry: Math.PI * 2 + 0.30, rz: -0.02 },
+    orbit: { x: 0.0, y: 0.26, s: 0.34, rx: 0.16, ry: Math.PI * 2 + 1.10, rz: 0.02 },
+    phone: { x: -0.12, y: 0.26, s: 0.32, rx: 0.10, ry: Math.PI * 2 + 0.30, rz: -0.02 },
+    handover: { x: -0.10, y: 0.26, s: 0.33, rx: 0.12, ry: Math.PI * 2 + 0.14, rz: 0 },
   },
 };
 
@@ -121,12 +121,17 @@ export function buildDirector(): void {
     document.querySelectorAll<HTMLElement>("[data-stage-beat]")
   );
 
+  const isStickyMode =
+    scrollState.viewportWidth >= 1024 && scrollState.viewportHeight >= 640;
+
   const getBeat = (name: string) => {
     const el = stages.find((s) => s.dataset.stageBeat === name);
     if (!el) return null;
     const top = el.offsetTop;
     const height = el.offsetHeight;
-    const pinned = Math.max(1, height - vh);
+    const pinned = isStickyMode
+      ? Math.max(1, height - vh)
+      : Math.max(vh * 0.5, height);
     return { top, height, pinned };
   };
 

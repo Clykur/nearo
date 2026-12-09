@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { ArrowRight, CheckCircle2 } from "lucide-react";
+import { ArrowRight, CheckCircle2, Loader2 } from "lucide-react";
 import { BRAND } from "@/config/brand";
 import { BENGALURU_NEIGHBOURHOODS } from "@/config/data";
 import { CustomSelect } from "./CustomSelect";
@@ -10,6 +10,12 @@ interface WaitlistFormProps {
   variant?: "hero" | "final";
   inputId?: string;
 }
+
+const ROLE_LABELS = {
+  both: "Buy & sell",
+  buyer: "Buy",
+  seller: "Sell",
+} as const;
 
 export function WaitlistForm({
   variant = "hero",
@@ -71,7 +77,7 @@ export function WaitlistForm({
       >
         <CheckCircle2
           size={18}
-          strokeWidth={1.5}
+          strokeWidth={1.75}
           className="shrink-0 mt-0.5"
           style={{ color: "var(--accent-ink)" }}
         />
@@ -80,7 +86,15 @@ export function WaitlistForm({
             {message}
           </p>
           <p style={{ color: "var(--text-secondary)" }}>
-            Neighbourhood priority: <span className="font-medium">{neighbourhood}</span>. We will notify you as your 5 km cluster opens.
+            Neighbourhood priority:{" "}
+            <span className="font-medium">{neighbourhood}</span>
+            {variant === "final" && (
+              <>
+                {" "}
+                · Mode: <span className="font-medium">{ROLE_LABELS[role]}</span>
+              </>
+            )}
+            . We will notify you as your 5 km cluster opens.
           </p>
           <button
             type="button"
@@ -99,10 +113,10 @@ export function WaitlistForm({
     return (
       <form onSubmit={handleSubmit} noValidate className="w-full max-w-xl">
         <div
-          className="flex flex-col sm:flex-row gap-2 p-1.5 rounded-xl border"
+          className="flex flex-col sm:flex-row gap-2 p-1.5 rounded-2xl sm:rounded-full border transition-colors focus-within:border-[var(--accent)]"
           style={{
             backgroundColor: "var(--bg-surface)",
-            borderColor: "var(--border-strong)",
+            borderColor: status === "error" ? "var(--negative)" : "var(--border-strong)",
             boxShadow: "var(--shadow-sm)",
           }}
         >
@@ -115,27 +129,33 @@ export function WaitlistForm({
             inputMode="email"
             autoComplete="email"
             required
+            disabled={status === "submitting"}
             value={email}
             onChange={(e) => {
               setEmail(e.target.value);
               if (status === "error") setStatus("idle");
             }}
             placeholder="you@domain.com"
+            aria-invalid={status === "error"}
             aria-describedby={status === "error" ? `${inputId}-error` : undefined}
-            className="flex-1 min-w-0 h-11 px-3.5 rounded-lg text-[15px] bg-transparent placeholder:opacity-60 focus:outline-none"
+            className="w-full sm:flex-1 min-w-0 h-11 min-h-[44px] px-3.5 rounded-xl sm:rounded-full text-[15px] bg-transparent placeholder:opacity-60 focus:outline-none disabled:opacity-60"
             style={{ color: "var(--text-primary)" }}
           />
           <button
             type="submit"
             disabled={status === "submitting"}
-            className="h-11 px-5 rounded-full text-[14px] font-medium inline-flex items-center justify-center gap-2 shrink-0 cursor-pointer transition-[background-color,transform] duration-150 active:scale-[0.98] disabled:opacity-60"
+            className="w-full sm:w-auto h-11 min-h-[44px] px-5 rounded-xl sm:rounded-full text-[14px] font-medium inline-flex items-center justify-center gap-2 shrink-0 cursor-pointer transition-[background-color,transform,opacity] duration-150 hover:opacity-90 active:scale-[0.98] disabled:opacity-60"
             style={{
               backgroundColor: "var(--btn-primary-bg)",
               color: "var(--btn-primary-fg)",
             }}
           >
             <span>{status === "submitting" ? "Joining..." : BRAND.ctaLabel}</span>
-            <ArrowRight size={16} strokeWidth={1.5} />
+            {status === "submitting" ? (
+              <Loader2 size={16} strokeWidth={1.75} className="animate-spin" />
+            ) : (
+              <ArrowRight size={16} strokeWidth={1.5} />
+            )}
           </button>
         </div>
         {status === "error" ? (
@@ -186,7 +206,7 @@ export function WaitlistForm({
           <div
             role="radiogroup"
             aria-label="Usage preference"
-            className="grid grid-cols-3 h-11 p-1 rounded-lg border"
+            className="grid grid-cols-3 h-11 p-1 rounded-xl border"
             style={{
               backgroundColor: "var(--bg-surface)",
               borderColor: "var(--border-strong)",
@@ -208,7 +228,7 @@ export function WaitlistForm({
                   role="radio"
                   aria-checked={active}
                   onClick={() => setRole(mapped)}
-                  className="rounded-md text-[13px] font-medium cursor-pointer transition-colors duration-150"
+                  className="rounded-lg text-[13px] font-medium cursor-pointer transition-colors duration-150"
                   style={{
                     backgroundColor: active ? "var(--bg-raised)" : "transparent",
                     color: active ? "var(--text-primary)" : "var(--text-muted)",
@@ -232,31 +252,37 @@ export function WaitlistForm({
           inputMode="email"
           autoComplete="email"
           required
+          disabled={status === "submitting"}
           value={email}
           onChange={(e) => {
             setEmail(e.target.value);
             if (status === "error") setStatus("idle");
           }}
           placeholder="Enter your email address"
+          aria-invalid={status === "error"}
           aria-describedby={status === "error" ? `${inputId}-error` : undefined}
-          className="flex-1 h-12 px-4 rounded-lg border text-[15px]"
+          className="w-full sm:flex-1 h-12 min-h-[48px] px-4 rounded-xl border text-[15px] transition-colors focus:border-[var(--accent)] disabled:opacity-60"
           style={{
             backgroundColor: "var(--bg-surface)",
-            borderColor: "var(--border-strong)",
+            borderColor: status === "error" ? "var(--negative)" : "var(--border-strong)",
             color: "var(--text-primary)",
           }}
         />
         <button
           type="submit"
           disabled={status === "submitting"}
-          className="h-12 px-6 rounded-full text-[14px] font-medium inline-flex items-center justify-center gap-2 shrink-0 cursor-pointer transition-[background-color,transform] duration-150 active:scale-[0.98] disabled:opacity-60"
+          className="w-full sm:w-auto h-12 min-h-[48px] px-6 rounded-full text-[14px] font-medium inline-flex items-center justify-center gap-2 shrink-0 cursor-pointer transition-[background-color,transform,opacity] duration-150 hover:opacity-90 active:scale-[0.98] disabled:opacity-60"
           style={{
             backgroundColor: "var(--btn-primary-bg)",
             color: "var(--btn-primary-fg)",
           }}
         >
           <span>{status === "submitting" ? "Joining..." : BRAND.ctaLabel}</span>
-          <ArrowRight size={16} strokeWidth={1.5} />
+          {status === "submitting" ? (
+            <Loader2 size={16} strokeWidth={1.75} className="animate-spin" />
+          ) : (
+            <ArrowRight size={16} strokeWidth={1.5} />
+          )}
         </button>
       </div>
 

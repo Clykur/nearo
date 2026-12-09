@@ -1,17 +1,20 @@
 "use client";
 
 import React, { useState } from "react";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ChevronDown } from "lucide-react";
 import { FAQS } from "@/config/data";
-import { Reveal } from "./Reveal";
+import { EASING, Reveal } from "./Reveal";
 
 export function FaqAccordion() {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
+  const prefersReduced = useReducedMotion();
 
   return (
     <section
+      id="faq"
       aria-labelledby="faq-heading"
-      className="relative z-[5] py-12 sm:py-20 lg:py-24 border-b"
+      className="relative z-[5] py-12 sm:py-20 lg:py-24 border-b scroll-mt-20"
       style={{
         backgroundColor: "var(--bg-page)",
         borderColor: "var(--border-hairline)",
@@ -20,8 +23,8 @@ export function FaqAccordion() {
       <div className="container-nearo grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
         <Reveal className="lg:col-span-4">
           <div className="space-y-3">
-            <p className="text-[13px] font-medium" style={{ color: "var(--accent-ink)" }}>
-              Frequently asked questions
+            <p className="text-[12px] font-mono-num" style={{ color: "var(--accent-ink)" }}>
+              12 · Frequently asked questions
             </p>
             <h2
               id="faq-heading"
@@ -38,7 +41,7 @@ export function FaqAccordion() {
         </Reveal>
 
         <div
-          className="lg:col-span-8 rounded-2xl border divide-y"
+          className="lg:col-span-8 rounded-2xl border divide-y overflow-hidden"
           style={{
             backgroundColor: "var(--bg-surface)",
             borderColor: "var(--border-hairline)",
@@ -60,10 +63,10 @@ export function FaqAccordion() {
                     aria-expanded={isOpen}
                     aria-controls={panelId}
                     onClick={() => setOpenIndex(isOpen ? null : idx)}
-                    className="w-full px-6 py-5 text-left flex items-center justify-between gap-4 cursor-pointer transition-colors duration-150"
+                    className="w-full px-5 sm:px-6 py-4 sm:py-5 text-left flex items-center justify-between gap-4 cursor-pointer transition-colors duration-150 hover:bg-[var(--bg-page)]/40"
                   >
                     <span
-                      className="text-[16px] font-medium"
+                      className="text-[15.5px] sm:text-[16px] font-medium"
                       style={{ color: "var(--text-primary)" }}
                     >
                       {faq.question}
@@ -71,25 +74,35 @@ export function FaqAccordion() {
                     <ChevronDown
                       size={18}
                       strokeWidth={1.5}
-                      className="shrink-0 transition-transform duration-150"
+                      className="shrink-0 transition-transform duration-200"
                       style={{
-                        color: "var(--text-muted)",
+                        color: isOpen ? "var(--accent-ink)" : "var(--text-muted)",
                         transform: isOpen ? "rotate(180deg)" : "rotate(0deg)",
                       }}
                     />
                   </button>
                 </h3>
-                {isOpen && (
-                  <div
-                    id={panelId}
-                    role="region"
-                    aria-labelledby={buttonId}
-                    className="px-6 pb-5 text-[14px] leading-[1.65]"
-                    style={{ color: "var(--text-secondary)" }}
-                  >
-                    {faq.answer}
-                  </div>
-                )}
+                <AnimatePresence initial={false}>
+                  {isOpen && (
+                    <motion.div
+                      id={panelId}
+                      role="region"
+                      aria-labelledby={buttonId}
+                      initial={prefersReduced ? false : { height: 0, opacity: 0 }}
+                      animate={{ height: "auto", opacity: 1 }}
+                      exit={prefersReduced ? undefined : { height: 0, opacity: 0 }}
+                      transition={{ duration: 0.22, ease: EASING }}
+                      className="overflow-hidden"
+                    >
+                      <div
+                        className="px-5 sm:px-6 pb-5 text-[14px] leading-[1.65]"
+                        style={{ color: "var(--text-secondary)" }}
+                      >
+                        {faq.answer}
+                      </div>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
               </div>
             );
           })}

@@ -20,8 +20,8 @@ export function BengaluruLaunch() {
         <Reveal>
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
             <div className="max-w-2xl space-y-3">
-              <p className="text-[13px] font-medium" style={{ color: "var(--accent-ink)" }}>
-                {BRAND.city} launch rollout
+              <p className="text-[12px] font-mono-num" style={{ color: "var(--accent-ink)" }}>
+                11 · {BRAND.city} launch rollout
               </p>
               <h2
                 id="bengaluru-heading"
@@ -39,7 +39,7 @@ export function BengaluruLaunch() {
 
             <a
               href="#waitlist"
-              className="inline-flex items-center justify-center h-11 px-5 rounded-xl border text-[14px] font-medium shrink-0 transition-colors duration-150"
+              className="inline-flex items-center justify-center h-11 px-5 rounded-xl border text-[14px] font-medium shrink-0 transition-[background-color,transform] duration-150 hover:bg-[var(--accent-soft)] active:scale-[0.98]"
               style={{
                 backgroundColor: "var(--bg-surface)",
                 borderColor: "var(--accent)",
@@ -57,7 +57,7 @@ export function BengaluruLaunch() {
             {BENGALURU_NEIGHBOURHOODS.map((area, idx) => {
               const waveOne = area.wave === "Wave 1";
               return (
-                <Reveal key={area.name} delay={idx * 0.03}>
+                <Reveal key={area.name} delay={idx * 0.03} className="h-full">
                   <div
                     className="h-full rounded-xl border p-5 space-y-2"
                     style={{
