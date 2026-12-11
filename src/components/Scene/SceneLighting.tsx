@@ -75,7 +75,7 @@ export function SceneLighting() {
         color="#ff4832"
       />
 
-      <Environment resolution={512} frames={1}>
+      <Environment resolution={256} frames={1}>
         {/* Top softbox */}
         <Lightformer
           form="rect"

@@ -30,6 +30,7 @@ import {
   stepActiveCategory,
   subscribeExperience,
 } from "@/lib/categoryStore";
+import { trackEvent } from "@/lib/analytics";
 import { Stage } from "@/components/Stage";
 import { WaitlistForm } from "@/components/WaitlistForm";
 import { CategoryCardArtwork } from "@/components/CategoryCardArtwork";
@@ -168,7 +169,7 @@ export function ExperienceStages() {
               <div className="lg:hidden w-full pt-2">
                 {hasWebGL && !reducedMotion ? (
                   <div
-                    className="h-[175px] sm:h-[210px] w-full"
+                    className="h-[185px] sm:h-[210px] w-full"
                     aria-hidden="true"
                   />
                 ) : (
@@ -191,7 +192,7 @@ export function ExperienceStages() {
                     aria-hidden="true"
                   />
                   <span>
-                    Hyperlocal marketplace · Find It Within 5 KM
+                    Upcoming in {BRAND.city} · {BRAND.campaignTitle}
                   </span>
                 </div>
 
@@ -269,7 +270,7 @@ export function ExperienceStages() {
                   </div>
 
                   {/* Quick category dots with accessible tap targets */}
-                  <div className="flex items-center gap-1" role="group" aria-label="Choose preview category">
+                  <div className="flex items-center gap-0.5" role="group" aria-label="Choose preview category">
                     {CATEGORY_COLOURWAYS.map((cat, idx) => (
                       <button
                         key={cat.id}
@@ -277,12 +278,12 @@ export function ExperienceStages() {
                         onClick={() => setActiveCategory(idx)}
                         aria-label={`Select ${cat.name}`}
                         aria-pressed={idx === activeIdx}
-                        className="py-1 px-0.5 cursor-pointer flex items-center"
+                        className="min-h-[28px] min-w-[24px] px-1 cursor-pointer flex items-center justify-center"
                       >
                         <span
                           className="block h-1.5 rounded-full transition-[width,background-color] duration-150"
                           style={{
-                            width: idx === activeIdx ? "22px" : "8px",
+                            width: idx === activeIdx ? "20px" : "8px",
                             backgroundColor:
                               idx === activeIdx ? "var(--accent)" : "var(--steel)",
                           }}
@@ -330,6 +331,7 @@ export function ExperienceStages() {
         id="story"
         beat="story"
         height={175}
+        className="scroll-mt-20"
         back={
           <div className="h-full container-nearo flex items-center">
             <p
@@ -342,7 +344,7 @@ export function ExperienceStages() {
           </div>
         }
         front={
-          <div className="pt-[31svh] sm:pt-[29svh] pb-8 lg:py-0 lg:h-full container-nearo lg:flex lg:items-center">
+          <div className="pt-[30svh] sm:pt-[29svh] pb-8 lg:py-0 lg:h-full container-nearo lg:flex lg:items-center">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 w-full items-center">
               <div
                 className="lg:col-span-6 lg:max-h-[calc(100svh-5.5rem)] lg:overflow-y-auto pointer-events-auto rounded-2xl border p-4 sm:p-7 space-y-3 sm:space-y-4 backdrop-blur-md"
@@ -415,6 +417,7 @@ export function ExperienceStages() {
         id="categories"
         beat="range"
         height={200}
+        className="scroll-mt-20"
         back={
           <div className="h-full container-nearo flex items-center justify-center">
             <p
@@ -427,7 +430,7 @@ export function ExperienceStages() {
           </div>
         }
         front={
-          <div className="pt-[30svh] sm:pt-[28svh] pb-8 lg:pt-20 lg:pb-6 lg:h-full container-nearo flex flex-col justify-between gap-6">
+          <div className="pt-[29svh] sm:pt-[28svh] pb-8 lg:pt-20 lg:pb-6 lg:h-full container-nearo flex flex-col justify-between gap-4 sm:gap-5">
             <div className="max-w-lg space-y-2 pointer-events-auto max-lg:rounded-2xl max-lg:border max-lg:border-[var(--border-hairline)] max-lg:bg-[var(--bg-card)] max-lg:p-4 max-lg:backdrop-blur-md">
               <p
                 className="text-[12px] font-mono-num"
@@ -445,13 +448,13 @@ export function ExperienceStages() {
                 className="text-[13.5px] leading-[1.55]"
                 style={{ color: "var(--text-secondary)" }}
               >
-                From wrong size footwear and unworn fashion to electronics,
-                kitchen gear, textbooks, and kids&apos; essentials, select a
-                category to preview real local listings.
+                From wrong-size footwear and unworn fashion to electronics,
+                kitchen gear, textbooks, and kids&apos; essentials—select a
+                category to preview sample local listings.
               </p>
             </div>
 
-            <div className="pointer-events-auto grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5">
+            <div className="pointer-events-auto grid grid-cols-2 sm:grid-cols-4 gap-2.5">
               {CATEGORY_COLOURWAYS.map((cat, idx) => {
                 const isSelected = idx === activeIdx;
                 return (
@@ -489,7 +492,7 @@ export function ExperienceStages() {
                     </div>
                     <CategoryCardArtwork
                       type={cat.iconType}
-                      className="w-full h-12 sm:h-16 lg:h-20"
+                      className="w-full h-12 sm:h-14 lg:h-14"
                     />
                     <div className="min-w-0">
                       <p
@@ -518,6 +521,7 @@ export function ExperienceStages() {
         id="nearby"
         beat="map-dive"
         height={145}
+        className="scroll-mt-20"
         back={
           <div className="h-full container-nearo flex items-center">
             <p
@@ -530,7 +534,7 @@ export function ExperienceStages() {
           </div>
         }
         front={
-          <div className="pt-[25svh] pb-6 lg:py-0 lg:h-full container-nearo lg:flex lg:items-center">
+          <div className="pt-[26svh] sm:pt-[25svh] pb-6 lg:py-0 lg:h-full container-nearo lg:flex lg:items-center">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 w-full items-center">
               <div
                 className="lg:col-span-6 lg:max-h-[calc(100svh-5.5rem)] lg:overflow-y-auto pointer-events-auto rounded-2xl border p-4 sm:p-6 space-y-3 sm:space-y-3.5 backdrop-blur-md"
@@ -551,14 +555,17 @@ export function ExperienceStages() {
                       compact
                       value={nearbyCategory}
                       onChange={setNearbyCategory}
-                      className="w-40 sm:w-44"
+                      className="min-w-0 flex-1 sm:flex-none sm:w-44"
                       options={[
                         { value: "All", label: "All categories" },
+                        { value: "Fashion & Clothing", label: "Fashion" },
                         { value: "Footwear", label: "Footwear" },
                         { value: "Electronics", label: "Electronics" },
+                        { value: "Accessories", label: "Accessories" },
                         { value: "Home & Living", label: "Home & Living" },
-                        { value: "Fashion & Clothing", label: "Fashion" },
+                        { value: "Books & Education", label: "Books" },
                         { value: "Sports & Fitness", label: "Sports" },
+                        { value: "Kids & Baby", label: "Kids & Baby" },
                       ]}
                     />
                     <span
@@ -581,8 +588,9 @@ export function ExperienceStages() {
                   className="text-[13px] leading-[1.5]"
                   style={{ color: "var(--text-secondary)" }}
                 >
-                  Browse verified items within walking or short ride distance.
-                  Filter by radius or category.
+                  Preview how verified items will be sorted within walking or
+                  short-ride distance. Filter sample listings by radius or
+                  category.
                 </p>
 
                 <div className="space-y-2">
@@ -611,7 +619,7 @@ export function ExperienceStages() {
                             key={preset}
                             type="button"
                             onClick={() => setRadiusKm(preset)}
-                            className="min-h-[32px] px-2.5 rounded-md border text-[11px] font-mono-num cursor-pointer transition-colors duration-150"
+                            className="min-h-[36px] px-2.5 rounded-md border text-[11px] font-mono-num cursor-pointer transition-colors duration-150"
                             style={{
                               backgroundColor: active
                                 ? "var(--accent-soft)"
@@ -633,8 +641,8 @@ export function ExperienceStages() {
                       className="text-[11px] font-mono-num"
                       style={{ color: "var(--text-muted)" }}
                     >
-                      {filteredListings.length} of {SAMPLE_LISTINGS.length}{" "}
-                      nearby
+                      Sample preview · {filteredListings.length} of{" "}
+                      {SAMPLE_LISTINGS.length} nearby
                     </span>
                   </div>
                 </div>
@@ -702,6 +710,7 @@ export function ExperienceStages() {
         id="safety"
         beat="read"
         height={220}
+        className="scroll-mt-20"
         back={
           <div className="h-full container-nearo flex items-center justify-end">
             <p
@@ -714,7 +723,7 @@ export function ExperienceStages() {
           </div>
         }
         front={
-          <div className="pt-[31svh] sm:pt-[29svh] pb-8 lg:py-0 lg:h-full container-nearo lg:flex lg:items-center">
+          <div className="pt-[30svh] sm:pt-[29svh] pb-8 lg:py-0 lg:h-full container-nearo lg:flex lg:items-center">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 w-full items-center">
               <div
                 className="lg:col-span-6 lg:max-h-[calc(100svh-5.5rem)] lg:overflow-y-auto pointer-events-auto rounded-2xl border p-4 sm:p-6 space-y-3 backdrop-blur-md"
@@ -861,6 +870,7 @@ export function ExperienceStages() {
         id="smart-match"
         beat="smart-match"
         height={220}
+        className="scroll-mt-20"
         back={
           <div className="h-full container-nearo flex items-center justify-center">
             <p
@@ -873,7 +883,7 @@ export function ExperienceStages() {
           </div>
         }
         front={
-          <div className="pt-[31svh] sm:pt-[29svh] pb-8 lg:py-0 lg:h-full container-nearo lg:flex lg:items-center">
+          <div className="pt-[30svh] sm:pt-[29svh] pb-8 lg:py-0 lg:h-full container-nearo lg:flex lg:items-center">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 w-full items-center">
               <div className="hidden lg:block lg:col-span-5" />
               <div
@@ -1060,6 +1070,7 @@ export function ExperienceStages() {
         id="compare"
         beat="compare"
         height={180}
+        className="scroll-mt-20"
         back={
           <div className="h-full container-nearo flex items-center">
             <p
@@ -1072,7 +1083,7 @@ export function ExperienceStages() {
           </div>
         }
         front={
-          <div className="pt-[31svh] sm:pt-[29svh] pb-8 lg:py-0 lg:h-full container-nearo lg:flex lg:items-center">
+          <div className="pt-[30svh] sm:pt-[29svh] pb-8 lg:py-0 lg:h-full container-nearo lg:flex lg:items-center">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 w-full items-center">
               <div className="hidden lg:block lg:col-span-5" />
               <div
@@ -1144,6 +1155,7 @@ export function ExperienceStages() {
         id="handover"
         beat="handover"
         height={220}
+        className="scroll-mt-20"
         back={
           <div className="h-full container-nearo flex items-end justify-end pb-12">
             <p
@@ -1156,7 +1168,7 @@ export function ExperienceStages() {
           </div>
         }
         front={
-          <div className="pt-[31svh] sm:pt-[29svh] pb-10 lg:py-0 lg:h-full container-nearo lg:flex lg:items-center">
+          <div className="pt-[30svh] sm:pt-[29svh] pb-10 lg:py-0 lg:h-full container-nearo lg:flex lg:items-center">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 w-full items-center">
               <div
                 className="lg:col-span-5 lg:max-w-[440px] lg:max-h-[calc(100svh-5.5rem)] lg:overflow-y-auto pointer-events-auto rounded-2xl border p-4 sm:p-6 space-y-3 backdrop-blur-md"
@@ -1190,14 +1202,14 @@ export function ExperienceStages() {
                         "Meet at a busy café, metro gate, or apartment visitor lobby. Exact home addresses stay private.",
                     },
                     {
-                      title: "2. Time limited reservation",
+                      title: "2. Time-limited reservation",
                       detail:
-                        "One item can never be double sold while a buyer is walking or riding over.",
+                        "One item can never be double-sold while a buyer is walking or riding over.",
                     },
                     {
                       title: "3. Inspect, pay directly, confirm",
                       detail:
-                        "Direct UPI or cash payment at launch after in person inspection; platform payments arrive in later phases.",
+                        "Direct UPI or cash payment at launch after in-person inspection; platform payments arrive in later phases.",
                     },
                   ].map((step) => (
                     <div
@@ -1239,6 +1251,11 @@ export function ExperienceStages() {
                   </span>
                   <a
                     href="#waitlist"
+                    onClick={() =>
+                      trackEvent("waitlist_cta_click", {
+                        location: "handover_link",
+                      })
+                    }
                     className="inline-flex items-center gap-1 min-h-[36px] font-medium underline underline-offset-4"
                     style={{ color: "var(--accent-ink)" }}
                   >

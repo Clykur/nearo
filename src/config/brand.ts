@@ -1,8 +1,11 @@
 /**
  * Central brand configuration.
  * Change `name`, copy, or launch details here to rebrand the entire site.
- * Alternatives: "ReNear", "Looply", "Relocal", "Closely"
  */
+const SITE_URL =
+  process.env.NEXT_PUBLIC_SITE_URL?.trim().replace(/\/+$/, "") ||
+  "https://nearo-ashen.vercel.app";
+
 export const BRAND = {
   name: "Nearo",
   tagline: "Discover what you need. Sell what you don't. All within your neighbourhood.",
@@ -12,7 +15,7 @@ export const BRAND = {
     "Don't let your unwanted purchase sit in your wardrobe. Someone nearby might need it.",
   city: "Bengaluru",
   radiusKm: 5,
-  domain: "https://nearo.in",
+  domain: SITE_URL,
   email: "hello@nearo.in",
   twitterHandle: "@nearo_in",
   socials: [

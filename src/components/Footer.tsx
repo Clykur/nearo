@@ -32,6 +32,7 @@ export function Footer() {
       }}
     >
       <div className="container-nearo space-y-10">
+        <h2 className="sr-only">Footer navigation and contact</h2>
         <div className="grid grid-cols-1 md:grid-cols-12 gap-10">
           {/* Brand & Pilot Identity */}
           <div className="md:col-span-5 space-y-4">

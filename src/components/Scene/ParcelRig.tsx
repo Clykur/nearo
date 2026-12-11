@@ -304,33 +304,48 @@ export function ParcelRig() {
   useEffect(() => {
     if (typeof window === "undefined") return;
     const isMobile = scrollState.viewportWidth < 768;
-    const painted: THREE.CanvasTexture[] = [];
-    let idx = 0;
+    const painted: Array<THREE.CanvasTexture | undefined> = new Array(
+      CATEGORY_COLOURWAYS.length
+    );
+    const initialIdx = getExperienceState().activeCategoryIndex;
+    const order = [
+      initialIdx,
+      ...CATEGORY_COLOURWAYS.map((_, i) => i).filter((i) => i !== initialIdx),
+    ];
+    let step = 0;
     let raf = 0;
+    let cancelled = false;
 
     const paintNext = () => {
-      if (idx >= CATEGORY_COLOURWAYS.length) {
-        labelTexturesRef.current = painted;
+      if (cancelled || step >= order.length) return;
+      const catIdx = order[step];
+      const tex = paintCategoryLabelTexture(CATEGORY_COLOURWAYS[catIdx], isMobile);
+      painted[catIdx] = tex;
+      labelTexturesRef.current[catIdx] = tex;
+
+      if (step === 0) {
         if (labelMatRef.current) {
           const s = getExperienceState();
           const curIdx = smartMatchLockedRef.current
             ? s.smartMatchIndex
             : s.activeCategoryIndex;
-          labelMatRef.current.map = painted[curIdx] ?? null;
+          labelMatRef.current.map = labelTexturesRef.current[curIdx] ?? tex;
           labelMatRef.current.needsUpdate = true;
         }
         setSceneReady(true);
-        return;
       }
-      painted.push(paintCategoryLabelTexture(CATEGORY_COLOURWAYS[idx], isMobile));
-      idx += 1;
-      raf = requestAnimationFrame(paintNext);
+
+      step += 1;
+      if (step < order.length) {
+        raf = requestAnimationFrame(paintNext);
+      }
     };
 
     raf = requestAnimationFrame(paintNext);
     return () => {
+      cancelled = true;
       cancelAnimationFrame(raf);
-      for (const tex of painted) tex.dispose();
+      for (const tex of painted) tex?.dispose();
     };
   }, []);
 
@@ -480,6 +495,20 @@ export function ParcelRig() {
       blockCubeGeo: new RoundedBoxGeometry(0.30, 0.30, 0.30, 3, 0.03),
       blockSmallGeo: new RoundedBoxGeometry(0.24, 0.24, 0.24, 3, 0.025),
       blockRoofGeo: new THREE.CylinderGeometry(0.01, 0.22, 0.24, 3),
+
+      // Accessories
+      sleeveGeo: new RoundedBoxGeometry(0.84, 0.58, 0.12, 4, 0.04),
+      sleeveAccentGeo: new RoundedBoxGeometry(0.34, 0.12, 0.135, 2, 0.02),
+      watchCaseGeo: new THREE.CylinderGeometry(0.20, 0.20, 0.08, 32),
+      watchDialGeo: new THREE.CylinderGeometry(0.165, 0.165, 0.085, 32),
+      watchStrapGeo: new RoundedBoxGeometry(0.16, 0.72, 0.045, 2, 0.015),
+
+      // Sports & Fitness
+      racquetRimGeo: new THREE.TorusGeometry(0.26, 0.026, 14, 36),
+      racquetShaftGeo: new THREE.CylinderGeometry(0.018, 0.02, 0.44, 14),
+      racquetGripGeo: new THREE.CylinderGeometry(0.032, 0.035, 0.24, 16),
+      dumbbellBarGeo: new THREE.CylinderGeometry(0.035, 0.035, 0.42, 16),
+      dumbbellPlateGeo: new THREE.CylinderGeometry(0.14, 0.14, 0.12, 6),
     };
   }, []);
 
@@ -1084,6 +1113,73 @@ export function ParcelRig() {
               material={assets.coralMat}
               position={[-0.08, 0.23, 0.02]}
               rotation={[0, 0.45, 0]}
+            />
+          </group>
+        </group>
+
+        {/* 6. Accessories */}
+        <group position={[0, 0.0, 0]}>
+          <group position={[-0.18, -0.02, -0.04]} rotation={[0.06, 0.18, -0.04]}>
+            <mesh geometry={assets.sleeveGeo} material={assets.charcoalMat} />
+            <mesh
+              geometry={assets.sleeveAccentGeo}
+              material={assets.coralMat}
+              position={[-0.14, 0.12, 0]}
+            />
+          </group>
+          <group position={[0.38, -0.04, 0.16]} rotation={[-0.12, -0.28, 0.08]}>
+            <mesh geometry={assets.watchStrapGeo} material={assets.charcoalMat} />
+            <mesh
+              geometry={assets.watchCaseGeo}
+              material={assets.steelMat}
+              rotation={[Math.PI / 2, 0, 0]}
+            />
+            <mesh
+              geometry={assets.watchDialGeo}
+              material={assets.whiteMat}
+              position={[0, 0, 0.006]}
+              rotation={[Math.PI / 2, 0, 0]}
+            />
+          </group>
+        </group>
+
+        {/* 7. Sports & Fitness */}
+        <group position={[0, 0.0, 0]}>
+          <group position={[-0.16, 0.08, 0.02]} rotation={[0.04, 0.16, -0.28]}>
+            <mesh
+              geometry={assets.racquetRimGeo}
+              material={assets.charcoalMat}
+              position={[0, 0.24, 0]}
+              scale={[0.88, 1.1, 1]}
+            />
+            <mesh
+              geometry={assets.racquetShaftGeo}
+              material={assets.steelMat}
+              position={[0, -0.22, 0]}
+            />
+            <mesh
+              geometry={assets.racquetGripGeo}
+              material={assets.coralMat}
+              position={[0, -0.46, 0]}
+            />
+          </group>
+          <group position={[0.34, -0.22, 0.12]} rotation={[0.08, -0.38, 0.14]}>
+            <mesh
+              geometry={assets.dumbbellBarGeo}
+              material={assets.steelMat}
+              rotation={[0, 0, Math.PI / 2]}
+            />
+            <mesh
+              geometry={assets.dumbbellPlateGeo}
+              material={assets.charcoalMat}
+              position={[-0.18, 0, 0]}
+              rotation={[0, 0, Math.PI / 2]}
+            />
+            <mesh
+              geometry={assets.dumbbellPlateGeo}
+              material={assets.coralMat}
+              position={[0.18, 0, 0]}
+              rotation={[0, 0, Math.PI / 2]}
             />
           </group>
         </group>

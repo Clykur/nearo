@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useMemo, useRef } from "react";
+import React, { useEffect, useMemo, useRef } from "react";
 import { useFrame, useThree } from "@react-three/fiber";
 import * as THREE from "three";
 import { createPhoneScreenTexture } from "@/lib/parcelTexture";
@@ -74,6 +74,15 @@ export function BeatEffects() {
     () => (typeof document !== "undefined" ? createPhoneScreenTexture() : null),
     []
   );
+
+  useEffect(() => {
+    return () => {
+      arcGeometry.dispose();
+      arcMaterial.dispose();
+      phoneGeo.dispose();
+      phoneScreenTex?.dispose();
+    };
+  }, [arcGeometry, arcMaterial, phoneGeo, phoneScreenTex]);
 
   useFrame((state) => {
     const t = state.clock.elapsedTime;
@@ -150,16 +159,25 @@ export function BeatEffects() {
       }
     }
 
-    // 6. 3D Phone positioned cleanly in the open right area beside the parcel
-    const phoneX = isDesktop ? 0.35 * visibleW : 0.22 * visibleW;
-    const phoneY = parcelY + rig.phoneY * 1.2 - (1 - phone) * 1.1;
+    // 6. 3D Phone positioned cleanly beside the parcel (mobile-tuned only below 768px)
+    const phoneX = isDesktop
+      ? 0.35 * visibleW
+      : isPhone
+      ? 0.16 * visibleW
+      : 0.22 * visibleW;
+    const phoneY =
+      parcelY +
+      rig.phoneY * (isPhone ? 0.85 : 1.2) -
+      (1 - phone) * (isPhone ? 0.75 : 1.1);
 
     if (phoneGroupRef.current) {
       phoneGroupRef.current.visible = phone > 0.01;
       if (phoneGroupRef.current.visible) {
         phoneGroupRef.current.position.set(phoneX, phoneY, 0.15);
         phoneGroupRef.current.rotation.y = -0.2 + rig.pointerX * 0.08;
-        phoneGroupRef.current.scale.setScalar(isDesktop ? 0.88 : 0.58);
+        phoneGroupRef.current.scale.setScalar(
+          isDesktop ? 0.88 : isPhone ? 0.48 : 0.58
+        );
       }
     }
 

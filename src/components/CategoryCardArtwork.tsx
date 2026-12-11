@@ -281,6 +281,129 @@ export function CategoryCardArtwork({
           </>
         );
 
+      case "watch":
+        // Accessories: minimalist wristwatch + padded laptop sleeve
+        return (
+          <>
+            {/* Laptop sleeve */}
+            <rect
+              x="48"
+              y="32"
+              width="52"
+              height="36"
+              rx="6"
+              fill="#17191C"
+              stroke="#17191C"
+              strokeWidth="1.75"
+            />
+            <rect
+              x="53"
+              y="37"
+              width="42"
+              height="26"
+              rx="3"
+              fill="#929DA7"
+            />
+            <rect
+              x="58"
+              y="42"
+              width="18"
+              height="6"
+              rx="2"
+              fill="#FF4832"
+            />
+            {/* Minimalist wristwatch */}
+            <rect
+              x="114"
+              y="22"
+              width="12"
+              height="46"
+              rx="3"
+              fill="#17191C"
+            />
+            <circle
+              cx="120"
+              cy="45"
+              r="14"
+              fill="#FFFFFF"
+              stroke="#17191C"
+              strokeWidth="1.75"
+            />
+            <path
+              d="M120 37v8l5 4"
+              stroke="#FF4832"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          </>
+        );
+
+      case "racquet":
+        // Sports & Fitness: badminton racquet + hex dumbbell
+        return (
+          <>
+            {/* Badminton racquet */}
+            <ellipse
+              cx="74"
+              cy="38"
+              rx="17"
+              ry="20"
+              transform="rotate(-24 74 38)"
+              fill="#FFFFFF"
+              stroke="#17191C"
+              strokeWidth="1.75"
+            />
+            <path
+              d="M65 32l14 14M70 27l14 14M63 41l15-11M68 46l15-11"
+              stroke="#929DA7"
+              strokeWidth="1.15"
+              strokeLinecap="round"
+            />
+            <path
+              d="M82 55l10 17"
+              stroke="#17191C"
+              strokeWidth="3"
+              strokeLinecap="round"
+            />
+            <path
+              d="M88 65l4 7"
+              stroke="#FF4832"
+              strokeWidth="4.5"
+              strokeLinecap="round"
+            />
+            {/* Hex dumbbell */}
+            <rect
+              x="104"
+              y="55"
+              width="24"
+              height="6"
+              rx="2"
+              fill="#929DA7"
+              stroke="#17191C"
+              strokeWidth="1.5"
+            />
+            <rect
+              x="98"
+              y="48"
+              width="10"
+              height="20"
+              rx="3"
+              fill="#17191C"
+            />
+            <rect
+              x="124"
+              y="48"
+              width="10"
+              height="20"
+              rx="3"
+              fill="#FF4832"
+              stroke="#17191C"
+              strokeWidth="1.5"
+            />
+          </>
+        );
+
       case "kids":
         // Kids & Baby: geometric stacking rings + wooden building blocks
         return (

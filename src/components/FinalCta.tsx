@@ -55,7 +55,7 @@ export function FinalCta() {
                     className="font-display text-[28px] sm:text-[36px] lg:text-[42px] font-medium leading-[1.1] tracking-[-0.025em]"
                     style={{ color: "var(--text-primary)" }}
                   >
-                    Be among the first 100 neighbours in{" "}
+                    Be among the first neighbours in{" "}
                     <span style={{ color: "var(--accent-ink)" }}>
                       {BRAND.city}
                     </span>
@@ -186,7 +186,7 @@ export function FinalCta() {
                     className="text-[12px] leading-[1.5]"
                     style={{ color: "var(--text-muted)" }}
                   >
-                    We only reach out when your 5 km neighbourhood opens.
+                    Pre-launch waitlist · We only reach out when your 5 km neighbourhood opens.
                   </p>
                 </div>
               </div>

@@ -33,8 +33,11 @@ const anybodyWdth = localFont({
 
 export const metadata: Metadata = {
   metadataBase: new URL(BRAND.domain),
-  title: `${BRAND.name} — Hyperlocal Recommerce Marketplace in ${BRAND.city}`,
-  description: `${BRAND.tagline} Buy, sell, and exchange unwanted, nearly-new products within ${BRAND.radiusKm} km in ${BRAND.city}.`,
+  title: `${BRAND.name} — Upcoming Hyperlocal Marketplace in ${BRAND.city}`,
+  description: `${BRAND.tagline} Join the early-access waitlist to buy, sell, and exchange nearly new products within ${BRAND.radiusKm} km in ${BRAND.city}.`,
+  alternates: {
+    canonical: "/",
+  },
   keywords: [
     "hyperlocal marketplace",
     "recommerce",
@@ -49,12 +52,12 @@ export const metadata: Metadata = {
     url: BRAND.domain,
     siteName: BRAND.name,
     title: `${BRAND.name} — ${BRAND.campaignTitle}`,
-    description: `${BRAND.tagline} Pilot launching neighbourhood by neighbourhood in ${BRAND.city}.`,
+    description: `${BRAND.tagline} Pre-launch waitlist open for ${BRAND.city} neighbourhoods.`,
   },
   twitter: {
     card: "summary_large_image",
     title: `${BRAND.name} — ${BRAND.campaignTitle}`,
-    description: BRAND.tagline,
+    description: `${BRAND.tagline} Pre-launch waitlist open for ${BRAND.city}.`,
     creator: BRAND.twitterHandle,
   },
   robots: {
@@ -82,6 +85,14 @@ export default function RootLayout({
     sameAs: BRAND.socials.map((s) => s.href),
   };
 
+  const websiteJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    name: BRAND.name,
+    url: BRAND.domain,
+    description: `${BRAND.tagline} Launching neighbourhood by neighbourhood in ${BRAND.city}.`,
+  };
+
   return (
     <html
       lang="en"
@@ -92,9 +103,23 @@ export default function RootLayout({
         suppressHydrationWarning
         className="min-h-screen antialiased selection:bg-[var(--accent-soft)] selection:text-[var(--accent-ink)]"
       >
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[120] focus:px-4 focus:py-2 focus:rounded-full focus:text-sm focus:font-medium focus:shadow-lg"
+          style={{
+            backgroundColor: "var(--btn-primary-bg)",
+            color: "var(--btn-primary-fg)",
+          }}
+        >
+          Skip to main content
+        </a>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd) }}
         />
         {children}
       </body>

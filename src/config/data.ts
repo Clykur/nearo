@@ -19,28 +19,17 @@ export interface SampleListing {
   sellerName: string;
   sellerRating: string;
   handoversCount: number;
-  iconType: "sneakers" | "phone" | "kettle" | "keyboard" | "jacket" | "racquet";
+  iconType:
+    | "sneakers"
+    | "phone"
+    | "kettle"
+    | "keyboard"
+    | "jacket"
+    | "racquet"
+    | "watch"
+    | "books"
+    | "kids";
 }
-
-export const HERO_PILLARS = [
-  {
-    id: "nearby",
-    title: "Nearby",
-    description: "Browse verified listings within 5 km of your street, never across town.",
-  },
-  {
-    id: "smart-match",
-    title: "Smart Match",
-    description:
-      "Hard filters on category, model, size, price, and distance. A UK 7 shoe never matches a UK 8.",
-  },
-  {
-    id: "quick-handover",
-    title: "Quick Handover",
-    description:
-      "Reserve with a time lock, meet at a safe public spot, inspect in person, and confirm.",
-  },
-] as const;
 
 export const VALUE_PROPOSITIONS = [
   {
@@ -103,6 +92,22 @@ export const SAMPLE_LISTINGS: SampleListing[] = [
     iconType: "keyboard",
   },
   {
+    id: "lst-watch",
+    title: "Minimalist Watch & 14\" Sleeve",
+    category: "Accessories",
+    variant: "40 mm · Unopened gift",
+    condition: "New With Tags",
+    priceInr: 1950,
+    mrpInr: 3990,
+    distanceKm: 1.8,
+    neighbourhood: "Indiranagar 100ft Rd",
+    meetupSpot: "Indiranagar Metro Gate A",
+    sellerName: "Neha G.",
+    sellerRating: "4.9",
+    handoversCount: 3,
+    iconType: "watch",
+  },
+  {
     id: "lst-kettle",
     title: "Fellow Gooseneck Pour Kettle",
     category: "Home & Living",
@@ -117,6 +122,22 @@ export const SAMPLE_LISTINGS: SampleListing[] = [
     sellerRating: "4.8",
     handoversCount: 3,
     iconType: "kettle",
+  },
+  {
+    id: "lst-books",
+    title: "Engineering Math & Casio Kit",
+    category: "Books & Education",
+    variant: "Semester bundle · Clean pages",
+    condition: "Like New",
+    priceInr: 650,
+    mrpInr: 1700,
+    distanceKm: 2.7,
+    neighbourhood: "Domlur Layout",
+    meetupSpot: "Domlur BDA Complex",
+    sellerName: "Aarav R.",
+    sellerRating: "4.8",
+    handoversCount: 5,
+    iconType: "books",
   },
   {
     id: "lst-jacket",
@@ -135,6 +156,22 @@ export const SAMPLE_LISTINGS: SampleListing[] = [
     iconType: "jacket",
   },
   {
+    id: "lst-kids",
+    title: "Wooden Blocks & Ring Stacker",
+    category: "Kids & Baby",
+    variant: "Montessori set · Sanitized",
+    condition: "Good",
+    priceInr: 2800,
+    mrpInr: 5500,
+    distanceKm: 3.5,
+    neighbourhood: "Koramangala 4th Block",
+    meetupSpot: "Koramangala 4th Block Park",
+    sellerName: "Priya S.",
+    sellerRating: "5.0",
+    handoversCount: 4,
+    iconType: "kids",
+  },
+  {
     id: "lst-racquet",
     title: "Yonex Astrox Badminton Racquet",
     category: "Sports & Fitness",
@@ -150,129 +187,7 @@ export const SAMPLE_LISTINGS: SampleListing[] = [
     handoversCount: 2,
     iconType: "racquet",
   },
-  {
-    id: "lst-phone",
-    title: "iPhone 15 · 128 GB Blue",
-    category: "Electronics",
-    variant: "Unlocked · 97% Battery",
-    condition: "Like New",
-    priceInr: 35000,
-    mrpInr: 69900,
-    distanceKm: 4.6,
-    neighbourhood: "HSR Layout Sector 2",
-    meetupSpot: "HSR BDA Complex Plaza",
-    sellerName: "Karthik P.",
-    sellerRating: "5.0",
-    handoversCount: 7,
-    iconType: "phone",
-  },
 ];
-
-export const SMART_MATCH_BUYERS = [
-  {
-    id: "buyer-1",
-    name: "Arjun V.",
-    neighbourhood: "HAL 2nd Stage",
-    distanceKm: 1.2,
-    matchType: "Exact" as const,
-    requestedSize: "UK 8",
-    maxBudget: 3800,
-    minCondition: "New With Tags" as ConditionGrade,
-    score: 98,
-    note: "Looking for UK 8 white court sneakers, New With Tags, budget ₹3,800",
-    coords: { x: 64, y: 36 },
-  },
-  {
-    id: "buyer-2",
-    name: "Divya T.",
-    neighbourhood: "Domlur Layout",
-    distanceKm: 2.5,
-    matchType: "Exact" as const,
-    requestedSize: "UK 8",
-    maxBudget: 3500,
-    minCondition: "Like New" as ConditionGrade,
-    score: 94,
-    note: "Need UK 8 clean white sneakers, Like New or better, budget ₹3,500",
-    coords: { x: 34, y: 66 },
-  },
-  {
-    id: "buyer-3",
-    name: "Nikhil B.",
-    neighbourhood: "Jeevanbheemanagar",
-    distanceKm: 4.1,
-    matchType: "Similar" as const,
-    requestedSize: "UK 8",
-    maxBudget: 3200,
-    minCondition: "Good" as ConditionGrade,
-    score: 81,
-    note: "Searching for UK 8 everyday trainers under ₹3,200 (₹300 below ask)",
-    coords: { x: 78, y: 74 },
-  },
-  {
-    id: "buyer-4",
-    name: "Pranav D.",
-    neighbourhood: "Cambridge Layout",
-    distanceKm: 1.8,
-    matchType: "Excluded" as const,
-    requestedSize: "UK 7",
-    maxBudget: 3600,
-    minCondition: "Like New" as ConditionGrade,
-    score: 0,
-    note: "Size mismatch: needs UK 7 (filtered out before ranking)",
-    coords: { x: 25, y: 34 },
-  },
-] as const;
-
-export const CATEGORIES = [
-  {
-    id: "fashion",
-    name: "Fashion & Clothing",
-    examples: "Unworn kurtas, denim, winter jackets, activewear",
-    iconName: "shirt" as const,
-  },
-  {
-    id: "footwear",
-    name: "Footwear",
-    examples: "Wrong size sneakers, running shoes, formal pairs",
-    iconName: "footprints" as const,
-  },
-  {
-    id: "electronics",
-    name: "Electronics",
-    examples: "Phones, mechanical keyboards, headphones, monitors",
-    iconName: "smartphone" as const,
-  },
-  {
-    id: "accessories",
-    name: "Accessories",
-    examples: "Watches, backpacks, sunglasses, laptop sleeves",
-    iconName: "watch" as const,
-  },
-  {
-    id: "home",
-    name: "Home & Living",
-    examples: "Coffee gear, desk lamps, cookware, compact decor",
-    iconName: "lamp" as const,
-  },
-  {
-    id: "books",
-    name: "Books & Education",
-    examples: "Exam prep, engineering texts, fiction, calculators",
-    iconName: "book" as const,
-  },
-  {
-    id: "sports",
-    name: "Sports & Fitness",
-    examples: "Racquets, dumbbells, cycling helmets, yoga mats",
-    iconName: "dumbbell" as const,
-  },
-  {
-    id: "kids",
-    name: "Kids & Baby",
-    examples: "Outgrown strollers, baby carriers, wooden toys",
-    iconName: "baby" as const,
-  },
-] as const;
 
 export const CONDITION_GRADES: {
   grade: ConditionGrade;
@@ -291,11 +206,11 @@ export const HOW_IT_WORKS = {
     { step: "Snap clear photos", detail: "Natural light shots of the real item and any tags or box." },
     { step: "Pick category, brand, size & condition", detail: "Structured fields power exact Smart Match results." },
     { step: "Set your price", detail: "Keep the full local handover value with zero pilot fees." },
-    { step: "Set approximate pickup area", detail: "Only your 500 m zone is shown, never your flat or street." },
-    { step: "Publish to nearby neighbours", detail: "Your listing surfaces instantly to buyers within 5 km." },
+    { step: "Set approximate pickup zone", detail: "Only your ~500 m neighbourhood zone is shown, never your flat or street." },
+    { step: "Publish to nearby neighbours", detail: "Your listing surfaces to buyers within 5 km." },
     { step: "Receive offers & Need It matches", detail: "Get notified when an exact buyer is already looking nearby." },
     { step: "Confirm pickup spot & time", detail: "Choose a busy public café, park gate, or metro station." },
-    { step: "Hand over & confirm", detail: "Buyer inspects in person, pays directly, and marks complete." },
+    { step: "Hand over & confirm", detail: "Buyer inspects in person, pays directly, and confirms handover." },
   ],
   buy: [
     { step: "See the nearby feed", detail: "Browse verified items sorted by real distance from your neighbourhood." },
@@ -312,19 +227,19 @@ export const HOW_IT_WORKS = {
 export const TRUST_SAFEGUARDS = [
   {
     title: "Mobile OTP verified accounts",
-    detail: "Every buyer and seller verifies an Indian mobile number before posting or messaging.",
+    detail: "Every buyer and seller will verify an Indian mobile number before posting or messaging.",
   },
   {
     title: "Approximate location only",
-    detail: "Listings display neighbourhood radius (e.g. 1.2 km), never your exact home or apartment number.",
+    detail: "Listings display approximate distance (e.g. 1.2 km) within a ~500 m zone, never your exact home or flat number.",
   },
   {
     title: "Safe public meeting points",
-    detail: "Built in suggestions for well lit metro gates, neighbourhood cafés, and apartment visitor lobbies.",
+    detail: "Built-in suggestions for well-lit metro gates, neighbourhood cafés, and apartment visitor lobbies.",
   },
   {
-    title: "No double selling",
-    detail: "Time limited reservations lock an item to one buyer while they are on their way to inspect it.",
+    title: "No double-selling",
+    detail: "Time-limited reservations lock an item to one buyer while they are on their way to inspect it.",
   },
   {
     title: "Mandatory condition declarations",
@@ -336,7 +251,7 @@ export const TRUST_SAFEGUARDS = [
   },
   {
     title: "Direct payment at launch",
-    detail: "Inspect the item in person and pay directly via UPI or cash today; platform payments follow later.",
+    detail: "Inspect the item in person and pay directly via UPI or cash at launch; platform payments follow later.",
   },
 ] as const;
 
@@ -372,7 +287,7 @@ export const COMPARISON_ROWS = [
   },
   {
     feature: "Pickup coordination",
-    classifieds: "Informal chat back and forth with no shows",
+    classifieds: "Informal chat back and forth with no-shows",
     nearo: "Structured workflow with public spot, time lock & reserve expiry",
   },
   {
@@ -395,7 +310,7 @@ export const ROADMAP_STAGES = [
     title: "Intelligent recommerce",
     status: "Next",
     description:
-      "Camera assisted product identification, automatic variant tagging, and local fair price suggestions from recent neighbourhood handovers.",
+      "Camera-assisted product identification, automatic variant tagging, and local fair price suggestions from recent neighbourhood handovers.",
   },
   {
     stage: "Stage 3",
@@ -426,17 +341,22 @@ export const FAQS = [
   {
     question: "Is it free to list and buy on Nearo?",
     answer:
-      "Yes. Listings are completely free at launch with zero platform commission during our early pilot.",
+      "Yes. Listings are planned to be completely free at launch with zero platform commission during our early Bengaluru pilot.",
   },
   {
     question: "How do payments work?",
     answer:
-      "At launch, buyers inspect the item in person at the agreed public meeting point and pay the seller directly via UPI or cash. Platform facilitated payments will arrive in a later phase.",
+      "At launch, buyers inspect the item in person at the agreed public meeting point and pay the seller directly via UPI or cash. Platform-facilitated payments will arrive in a later phase.",
   },
   {
     question: "Is my home address shown to strangers?",
     answer:
-      "Never. Your listing displays only an approximate neighbourhood radius (such as 1.2 km away). You choose a safe public spot, such as a metro entrance, café, or apartment visitor lobby, for the handover.",
+      "Never. Sellers share an approximate ~500 m neighbourhood zone, and listings display only approximate distance (such as 1.2 km away). You choose a safe public spot—such as a metro entrance, café, or apartment visitor lobby—for the handover.",
+  },
+  {
+    question: "How does Nearo ensure item quality and exact matching?",
+    answer:
+      "Every listing requires one of five structured condition grades (Brand New, New With Tags, Like New, Good, or Fair), and Smart Match applies hard filters on category, model, size, budget, and 5 km radius so wrong sizes never mix into your feed.",
   },
   {
     question: "What can't I sell?",
@@ -444,8 +364,8 @@ export const FAQS = [
       "Weapons, drugs, alcohol and tobacco, counterfeit or replica items, stolen goods, and prescription medicine are strictly prohibited. Every listing is also subject to report and moderation review.",
   },
   {
-    question: "Which city are you launching in?",
+    question: "Which city are you launching in and why join the waitlist?",
     answer:
-      "We are launching first in Bengaluru, starting with Indiranagar, Koramangala, and HSR Layout, alongside university campuses and apartment communities.",
+      "We are launching first in Bengaluru—starting with Wave 1 in Indiranagar, Koramangala, and HSR Layout, followed by Wave 2 in Jayanagar, Malleswaram, and Whitefield. Waitlist registrations help us prioritize which 5 km neighbourhood clusters open first and grant early access with zero pilot fees.",
   },
 ] as const;

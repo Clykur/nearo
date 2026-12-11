@@ -113,8 +113,36 @@ function drawCategoryStickerIcon(
     ctx.fillRect(-s * 0.65, -s * 0.18, s * 1.3, s * 0.36);
     ctx.fillStyle = "#929da7";
     ctx.fillRect(-s * 0.55, -s * 0.56, s * 1.1, s * 0.34);
+  } else if (iconType === "watch") {
+    ctx.fillStyle = "#17191c";
+    ctx.fillRect(-s * 0.22, -s * 0.78, s * 0.44, s * 1.56);
+    ctx.fillStyle = "#ffffff";
+    ctx.strokeStyle = "#17191c";
+    ctx.beginPath();
+    ctx.arc(0, 0, s * 0.48, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+    ctx.strokeStyle = "#ff4832";
+    ctx.beginPath();
+    ctx.moveTo(0, -s * 0.24);
+    ctx.lineTo(0, 0);
+    ctx.lineTo(s * 0.2, s * 0.14);
+    ctx.stroke();
+  } else if (iconType === "racquet") {
+    ctx.strokeStyle = "#17191c";
+    ctx.fillStyle = "#ffffff";
+    ctx.beginPath();
+    ctx.ellipse(-s * 0.12, -s * 0.2, s * 0.44, s * 0.54, -0.4, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+    ctx.strokeStyle = "#ff4832";
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.moveTo(s * 0.18, s * 0.25);
+    ctx.lineTo(s * 0.5, s * 0.75);
+    ctx.stroke();
   } else {
-    // kids: wooden blocks + bear
+    // kids: wooden blocks
     ctx.fillStyle = "#ff4832";
     ctx.fillRect(-s * 0.72, -s * 0.05, s * 0.62, s * 0.62);
     ctx.fillStyle = "#17191c";

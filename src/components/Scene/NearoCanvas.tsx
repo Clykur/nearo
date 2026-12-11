@@ -5,6 +5,7 @@ import { Canvas } from "@react-three/fiber";
 import { PerformanceMonitor } from "@react-three/drei";
 import * as THREE from "three";
 import { getExperienceState, setSceneReady, subscribeExperience } from "@/lib/categoryStore";
+import { rig } from "@/lib/rig";
 import { SceneLighting } from "./SceneLighting";
 import { ParcelRig } from "./ParcelRig";
 import { BeatEffects } from "./BeatEffects";
@@ -28,6 +29,7 @@ export function NearoCanvas() {
   const [reducedMotion, setReducedMotion] = useState(false);
   const [entered, setEntered] = useState(getExperienceState().entered);
   const [tabHidden, setTabHidden] = useState(false);
+  const [sceneDormant, setSceneDormant] = useState(false);
 
   // Adaptive DPR state: start at min(2, dpr) (1.6 on phones), lock after 3 flip-flops
   const [dpr, setDpr] = useState(1.5);
@@ -57,12 +59,31 @@ export function NearoCanvas() {
     };
     document.addEventListener("visibilitychange", onVisibility);
 
+    let dormantTimer: number | null = null;
+    const onScroll = () => {
+      if (rig.sceneOpacity > 0.01) {
+        if (dormantTimer !== null) {
+          window.clearTimeout(dormantTimer);
+          dormantTimer = null;
+        }
+        setSceneDormant(false);
+      } else if (dormantTimer === null) {
+        dormantTimer = window.setTimeout(() => {
+          dormantTimer = null;
+          if (rig.sceneOpacity <= 0.01) setSceneDormant(true);
+        }, 180);
+      }
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+
     const unsub = subscribeExperience((s) => {
       setEntered(s.entered);
     });
 
     return () => {
       document.removeEventListener("visibilitychange", onVisibility);
+      window.removeEventListener("scroll", onScroll);
+      if (dormantTimer !== null) window.clearTimeout(dormantTimer);
       unsub();
     };
   }, []);
@@ -78,7 +99,7 @@ export function NearoCanvas() {
     >
       <Canvas
         dpr={dpr}
-        frameloop={tabHidden ? "never" : "always"}
+        frameloop={tabHidden || sceneDormant ? "never" : "always"}
         camera={{ position: [0, 0.35, 10], fov: 30, near: 0.1, far: 100 }}
         gl={{
           alpha: true,

@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
 import { BRAND } from "@/config/brand";
+import { trackEvent } from "@/lib/analytics";
 import { BrandLogoLink } from "./BrandLogoLink";
 
 export function Navbar() {
@@ -73,6 +74,7 @@ export function Navbar() {
         <div className="flex items-center gap-2 shrink-0">
           <Link
             href={resolveHref("#waitlist")}
+            onClick={() => trackEvent("waitlist_cta_click", { location: "navbar" })}
             className="hidden sm:inline-flex items-center justify-center h-9 px-4 rounded-full text-[13px] font-medium transition-[background-color,transform,opacity] duration-150 hover:opacity-90 active:scale-[0.98]"
             style={{
               backgroundColor: "var(--btn-primary-bg)",
@@ -124,7 +126,10 @@ export function Navbar() {
           <div className="pt-2">
             <Link
               href={resolveHref("#waitlist")}
-              onClick={() => setMobileOpen(false)}
+              onClick={() => {
+                setMobileOpen(false);
+                trackEvent("waitlist_cta_click", { location: "mobile_nav" });
+              }}
               className="w-full min-h-[44px] rounded-full text-[14px] font-medium inline-flex items-center justify-center transition-opacity hover:opacity-90"
               style={{
                 backgroundColor: "var(--btn-primary-bg)",
